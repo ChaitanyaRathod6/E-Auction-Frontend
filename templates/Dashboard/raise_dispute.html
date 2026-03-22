@@ -1,0 +1,377 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/png" href="{% static 'images/auctora-favicon-32.png' %}"/>
+    <title>Auctora | Raise Dispute</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <style>
+        :root { --sidebar-bg:#2d1655;--primary:#2d1655;--accent-purple:#7c3aed;--main-bg:#f7f6f8;--card-bg:#ffffff;--text-dark:#1a1035;--text-mid:#6b7280;--text-light:#9ca3af;--border:#e8e5f0;--green:#10b981;--red:#ef4444; }
+        /* ─── DARK MODE ─── */
+
+/* Dispute form card */
+body.dark .dispute-form-card { background: #1c1640 !important; border-color: #2d1e50 !important; }
+body.dark .form-section-title { color: #ffffff !important; }
+body.dark .form-section-sub { color: #a89dc4 !important; }
+body.dark .form-label { color: #6b5f85 !important; }
+body.dark .char-count { color: #6b5f85 !important; }
+
+/* Textarea */
+body.dark .form-textarea {
+  background: #160f30 !important;
+  border-color: #2d1e50 !important;
+  color: #f1f0f5 !important;
+}
+body.dark .form-textarea::placeholder { color: #6b5f85 !important; }
+body.dark .form-textarea:focus {
+  border-color: #7c3aed !important;
+  box-shadow: 0 0 0 3px rgba(124,58,237,0.15) !important;
+}
+
+/* Issue category cards — unselected */
+body.dark .reason-cat {
+  background: #160f30 !important;
+  border-color: #2d1e50 !important;
+}
+body.dark .reason-cat:hover {
+  background: rgba(124,58,237,0.15) !important;
+  border-color: #7c3aed !important;
+}
+body.dark .reason-cat-text { color: #f1f0f5 !important; }
+body.dark .reason-cat-sub { color: #a89dc4 !important; }
+
+/* Issue category cards — selected */
+body.dark .reason-cat.selected {
+  background: rgba(124,58,237,0.2) !important;
+  border-color: #7c3aed !important;
+}
+body.dark .reason-cat.selected .reason-cat-text { color: #c4b5fd !important; }
+body.dark .reason-cat.selected .reason-cat-sub { color: #a89dc4 !important; }
+
+/* Auction summary card */
+body.dark .auction-summary { background: #1c1640 !important; border-color: #2d1e50 !important; }
+body.dark .auction-summary div[style*="color:var(--text-dark)"] { color: #f1f0f5 !important; }
+body.dark .auction-summary div[style*="color:var(--text-mid)"] { color: #a89dc4 !important; }
+
+/* Payment info box */
+body.dark .payment-info {
+  background: rgba(16,185,129,0.08) !important;
+  border-color: rgba(16,185,129,0.2) !important;
+}
+body.dark .payment-label { color: #6ee7b7 !important; }
+body.dark .payment-val { color: #6ee7b7 !important; }
+
+/* Breadcrumb */
+body.dark .breadcrumb a { color: #a89dc4 !important; }
+body.dark .breadcrumb-current { color: #f1f0f5 !important; }
+
+/* Cancel button */
+body.dark .btn-cancel {
+  background: #13102b !important;
+  border-color: #2d1e50 !important;
+  color: #a89dc4 !important;
+}
+body.dark .btn-cancel:hover { background: #2d1e50 !important; color: #f1f0f5 !important; }
+
+
+body.dark {
+  --main-bg: #13102b;
+  --card-bg: #1c1640;
+  --topbar-bg: #1a1438;
+  --text-dark: #f1f0f5;
+  --text-mid: #a89dc4;
+  --text-light: #6b5f85;
+  --border: #2d1e50;
+  --sidebar-bg: #0f0c24;
+  background: #13102b !important;
+}
+
+/* Topbar */
+body.dark .topbar { background: #1a1438 !important; border-color: #2d1e50 !important; }
+body.dark .brand-name { color: #c4b5fd !important; }
+body.dark .search-bar { background: #13102b !important; border-color: #2d1e50 !important; color: #a89dc4 !important; }
+body.dark .topbar-icon { background: #13102b !important; border-color: #2d1e50 !important; color: #a89dc4 !important; }
+body.dark .topbar-icon:hover { background: #2d1e50 !important; }
+
+/* Sidebar */
+body.dark .sidebar { background: #0f0c24 !important; }
+body.dark .nav-section { color: rgba(255,255,255,0.2) !important; }
+body.dark .nav-item { color: rgba(255,255,255,0.6) !important; }
+body.dark .nav-item:hover { background: rgba(124,58,237,0.15) !important; color: #fff !important; }
+body.dark .nav-item.active { background: #2d1655 !important; color: #fff !important; }
+body.dark .sidebar-divider { background: rgba(255,255,255,0.06) !important; }
+body.dark .settings-icon-btn { background: rgba(255,255,255,0.04) !important; color: rgba(255,255,255,0.5) !important; }
+body.dark .settings-icon-btn:hover { background: rgba(255,255,255,0.08) !important; }
+body.dark .sidebar-profile-card { background: rgba(255,255,255,0.05) !important; border-color: rgba(255,255,255,0.08) !important; }
+
+/* Page header */
+body.dark .page-header h1 { color: #ffffff !important; }
+body.dark .page-header p { color: #a89dc4 !important; }
+
+/* Stats mini cards */
+body.dark .stat-mini-card { background: #1c1640 !important; border-color: #2d1e50 !important; }
+body.dark .stat-mini-val { color: #c4b5fd !important; }
+body.dark .stat-mini-lbl { color: #6b5f85 !important; }
+
+/* Panel card */
+body.dark .panel-card { background: #1c1640 !important; border-color: #2d1e50 !important; }
+body.dark .panel-header { border-color: #2d1e50 !important; }
+body.dark .panel-title { color: #f1f0f5 !important; }
+body.dark .panel-header span[style*="color:var(--text-mid)"] { color: #a89dc4 !important; }
+body.dark .filter-bar { border-color: #2d1e50 !important; }
+body.dark .search-input-wrap { background: #13102b !important; border-color: #2d1e50 !important; }
+body.dark .search-input-wrap input { color: #f1f0f5 !important; }
+body.dark .search-input-wrap input::placeholder { color: #6b5f85 !important; }
+
+/* Table */
+body.dark thead th { background: #160f30 !important; border-color: #2d1e50 !important; color: #6b5f85 !important; }
+body.dark tbody tr { border-color: #2d1e50 !important; }
+body.dark tbody tr:hover { background: rgba(124,58,237,0.06) !important; }
+body.dark tbody td { color: #f1f0f5 !important; }
+body.dark tbody td div[style*="font-weight:600"] { color: #f1f0f5 !important; }
+body.dark tbody td div[style*="font-size:11px"] { color: #6b5f85 !important; }
+body.dark tbody td[style*="font-weight:700"] { color: #c4b5fd !important; }
+body.dark tbody td[style*="color:var(--text-mid)"] { color: #a89dc4 !important; }
+
+/* Pills */
+body.dark .pill-green { background: rgba(16,185,129,0.1) !important; }
+body.dark .pill-blue { background: rgba(59,130,246,0.1) !important; }
+body.dark .pill-amber { background: rgba(245,158,11,0.1) !important; }
+body.dark .pill-gray { background: rgba(156,163,175,0.1) !important; color: #a89dc4 !important; }
+body.dark .pill-red { background: rgba(239,68,68,0.1) !important; }
+body.dark .pill-purple { background: rgba(124,58,237,0.15) !important; color: #c4b5fd !important; }
+
+/* Empty state */
+body.dark .empty-title { color: #f1f0f5 !important; }
+body.dark .empty-icon { background: rgba(124,58,237,0.15) !important; }
+
+/* Toast */
+body.dark .toast { background: #1c1640 !important; border: 1px solid #2d1e50; }
+
+/* Scrollbar */
+body.dark ::-webkit-scrollbar-track { background: #13102b; }
+body.dark ::-webkit-scrollbar-thumb { background: #2d1655; border-radius: 3px; }
+::-webkit-scrollbar { width: 5px; }
+        * { box-sizing:border-box;margin:0;padding:0; }
+        body { font-family:'Inter',sans-serif;background:var(--main-bg);color:var(--text-dark);min-height:100vh; }
+        @keyframes fadeInUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+        @keyframes slideInLeft { from{opacity:0;transform:translateX(-24px)} to{opacity:1;transform:translateX(0)} }
+
+        .topbar { position:fixed;top:0;left:0;right:0;height:56px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 20px 0 0;z-index:200;box-shadow:0 1px 8px rgba(45,22,85,0.06); }
+        .topbar-brand { width:260px;display:flex;align-items:center;gap:10px;padding:0 20px;border-right:1px solid var(--border);height:100%;flex-shrink:0; }
+        .brand-icon { width:32px;height:32px;background:var(--primary);border-radius:8px;display:flex;align-items:center;justify-content:center; }
+        .brand-name { font-size:18px;font-weight:700;color:var(--primary); }
+        .topbar-right { flex:1;display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:0 16px; }
+
+        .sidebar { width:260px;min-height:100vh;background:var(--sidebar-bg);position:fixed;top:0;left:0;bottom:0;z-index:100;padding-top:56px;display:flex;flex-direction:column;box-shadow:2px 0 20px rgba(45,22,85,0.15);animation:slideInLeft 0.5s both; }
+        .sidebar-nav { padding:8px 10px;flex:1; }
+        .nav-item { display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:10px;color:rgba(255,255,255,0.7);font-size:14px;font-weight:500;margin-bottom:2px;transition:all 0.25s;text-decoration:none; }
+        .nav-item:hover { background:rgba(255,255,255,0.07);color:#fff;transform:translateX(3px); }
+        .nav-item.active { background:#fff;color:var(--primary);font-weight:600; }
+        .nav-icon { width:20px;text-align:center;flex-shrink:0; }
+        .sidebar-bottom { padding:10px 10px 14px;border-top:1px solid rgba(255,255,255,0.1);margin-top:auto; }
+        .sidebar-profile-card { background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:10px; }
+        .logout-btn { width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;cursor:pointer;color:rgba(255,255,255,0.4);transition:all 0.2s; }
+        .logout-btn:hover { background:rgba(239,68,68,0.18);color:#fca5a5; }
+        .settings-icon-btn { display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:10px;width:100%;color:rgba(255,255,255,0.6);font-size:13.5px;cursor:pointer;border:none;background:rgba(255,255,255,0.06);font-family:'Inter',sans-serif;transition:all 0.2s;margin-bottom:8px;font-weight:500; }
+        .settings-icon-btn:hover { background:rgba(255,255,255,0.12);color:#fff; }
+
+        .main { margin-left:260px;padding-top:56px;min-height:100vh; }
+        .page-content { padding:28px;max-width:680px;margin:0 auto; }
+
+        .breadcrumb { display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-mid);margin-bottom:24px;animation:fadeInUp 0.4s both; }
+        .breadcrumb a { color:var(--text-mid);text-decoration:none; }
+        .breadcrumb a:hover { color:var(--accent-purple); }
+        .breadcrumb-sep { opacity:0.4; }
+        .breadcrumb-current { color:var(--text-dark);font-weight:600; }
+
+        .auction-summary { background:var(--card-bg);border-radius:16px;border:1px solid var(--border);padding:20px 24px;margin-bottom:24px;display:flex;align-items:center;gap:16px;animation:fadeInUp 0.4s 0.1s both; }
+        .auction-img { width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,#2d1655,#4c1d95);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;overflow:hidden; }
+        .auction-img img { width:100%;height:100%;object-fit:cover; }
+
+        /* Warning banner */
+        .warning-banner { background:#fef2f2;border:1px solid #fecaca;border-radius:14px;padding:18px 20px;margin-bottom:24px;display:flex;align-items:flex-start;gap:14px;animation:fadeInUp 0.4s 0.15s both; }
+        .warning-icon { width:40px;height:40px;border-radius:10px;background:#fee2e2;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0; }
+        .warning-title { font-size:14px;font-weight:700;color:#991b1b;margin-bottom:4px; }
+        .warning-text { font-size:13px;color:#b91c1c;line-height:1.5; }
+
+        .dispute-form-card { background:var(--card-bg);border-radius:16px;border:1px solid var(--border);padding:28px;animation:fadeInUp 0.4s 0.2s both; }
+        .form-section-title { font-size:20px;font-weight:800;color:var(--text-dark);margin-bottom:6px;letter-spacing:-0.3px; }
+        .form-section-sub { font-size:14px;color:var(--text-mid);margin-bottom:28px; }
+
+        /* Payment info */
+        .payment-info { display:flex;align-items:center;gap:12px;padding:14px 16px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;margin-bottom:28px; }
+        .payment-icon { font-size:20px; }
+        .payment-label { font-size:11px;color:#065f46;margin-bottom:2px; }
+        .payment-val { font-size:14px;font-weight:700;color:#065f46; }
+
+        /* Reason categories */
+        .reason-cats { display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px; }
+        .reason-cat { padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:10px; }
+        .reason-cat:hover { border-color:var(--red);background:#fef2f2; }
+        .reason-cat.selected { border-color:var(--red);background:#fef2f2; }
+        .reason-cat-icon { font-size:18px; }
+        .reason-cat-text { font-size:13px;font-weight:600;color:var(--text-dark); }
+        .reason-cat-sub { font-size:11px;color:var(--text-mid);margin-top:1px; }
+
+        .form-label { font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--text-light);margin-bottom:8px;display:block; }
+        .form-textarea { width:100%;padding:14px 16px;border:1.5px solid var(--border);border-radius:12px;font-size:14px;color:var(--text-dark);font-family:'Inter',sans-serif;outline:none;resize:vertical;min-height:120px;transition:border-color 0.2s,box-shadow 0.2s;line-height:1.6; }
+        .form-textarea:focus { border-color:var(--red);box-shadow:0 0 0 3px rgba(239,68,68,0.1); }
+        .char-count { font-size:12px;color:var(--text-light);text-align:right;margin-top:6px; }
+
+        .form-actions { display:flex;gap:12px;margin-top:28px; }
+        .btn-submit { flex:1;padding:14px;background:var(--red);color:white;border:none;border-radius:50px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.25s; }
+        .btn-submit:hover { background:#dc2626;box-shadow:0 6px 20px rgba(239,68,68,0.3);transform:scale(1.02); }
+        .btn-cancel { padding:14px 24px;background:var(--main-bg);color:var(--text-mid);border:1.5px solid var(--border);border-radius:50px;font-size:15px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.2s;text-decoration:none;display:flex;align-items:center;justify-content:center; }
+        .btn-cancel:hover { background:var(--border);color:var(--text-dark); }
+
+        .alert { padding:12px 18px;border-radius:10px;font-size:13px;font-weight:500;margin-bottom:16px; }
+        .alert-error { background:#fee2e2;color:#991b1b;border:1px solid #fecaca; }
+        .alert-success { background:#d1fae5;color:#065f46;border:1px solid #a7f3d0; }
+    </style>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="topbar-brand">
+       <div class="brand-icon" style="background: transparent;">
+        <img src="{% static 'images/auctora_logo1.png' %}" alt="Auctora" style="width:32px; height:32px; object-fit:contain;"/>
+    </div>
+        <span class="brand-name">Auctora</span>
+    </div>
+    <div class="topbar-right">
+        <div style="display:flex;align-items:center;gap:10px;">
+            <div style="text-align:right;">
+                <div style="font-size:13px;font-weight:600;color:var(--text-dark);">{{ request.user.First_name }} {{ request.user.Last_name }}</div>
+                <div style="font-size:11px;color:var(--text-light);">{{ request.user.Role }}</div>
+            </div>
+            <div style="width:36px;height:36px;border-radius:50%;background:#2d1655;display:flex;align-items:center;justify-content:center;font-weight:700;color:white;">{{ request.user.First_name|first|upper }}</div>
+        </div>
+    </div>
+</header>
+
+<aside class="sidebar">
+    <nav class="sidebar-nav">
+        <a href="{% url 'dashboard_redirect' %}" class="nav-item"><span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span>Dashboard</a>
+        <a href="{% url 'manage_payments' %}" class="nav-item"><span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span>Payments</a>
+        <a href="{% url 'manage_reviews' %}" class="nav-item"><span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>Reviews</a>
+        <a href="{% url 'manage_disputes' %}" class="nav-item active"><span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>Disputes</a>
+        <a href="{% url 'home' %}" class="nav-item"><span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>Home</a>
+    </nav>
+    <div class="sidebar-bottom">
+        <button class="settings-icon-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>Settings</button>
+        <div class="sidebar-profile-card">
+            <div style="width:36px;height:36px;border-radius:50%;background:#2d1655;display:flex;align-items:center;justify-content:center;font-weight:700;color:white;flex-shrink:0;">{{ request.user.First_name|first|upper }}</div>
+            <div style="flex:1;min-width:0;"><div style="font-size:13px;font-weight:600;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ request.user.First_name }} {{ request.user.Last_name }}</div><div style="font-size:11px;color:rgba(255,255,255,0.45);">{{ request.user.Role }}</div></div>
+            <div class="logout-btn" onclick="window.location.href='{% url 'logout' %}'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></div>
+        </div>
+    </div>
+</aside>
+
+<main class="main">
+    <div class="page-content">
+
+        {% if messages %}{% for message in messages %}<div class="alert alert-{{ message.tags }}">{{ message }}</div>{% endfor %}{% endif %}
+
+        <div class="breadcrumb">
+            <a href="{% url 'manage_payments' %}">Payments</a>
+            <span class="breadcrumb-sep">›</span>
+            <a href="{% url 'manage_disputes' %}">Disputes</a>
+            <span class="breadcrumb-sep">›</span>
+            <span class="breadcrumb-current">Raise Dispute</span>
+        </div>
+
+        <!-- Auction Summary -->
+        <div class="auction-summary">
+            <div class="auction-img">
+                {% if auction.item.image %}<img src="{{ auction.item.image.url }}" alt="{{ auction.item.name }}">{% else %}📦{% endif %}
+            </div>
+            <div style="flex:1;">
+                <div style="font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--accent-purple);margin-bottom:4px;">{{ auction.item.category|default:"Luxury Item" }}</div>
+                <div style="font-size:17px;font-weight:700;color:var(--text-dark);margin-bottom:4px;">{{ auction.item.name }}</div>
+                <div style="font-size:13px;color:var(--text-mid);">Seller: <strong>{{ auction.item.seller.user.First_name }} {{ auction.item.seller.user.Last_name }}</strong></div>
+            </div>
+            <span style="display:inline-flex;align-items:center;gap:6px;background:#fee2e2;color:#991b1b;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;flex-shrink:0;">⚠️ Dispute</span>
+        </div>
+
+        <!-- Warning -->
+        <div class="warning-banner">
+            <div class="warning-icon">⚠️</div>
+            <div>
+                <div class="warning-title">Before raising a dispute</div>
+                <div class="warning-text">Please ensure you have already tried to resolve the issue directly with the seller. Disputes are reviewed by our admin team and may take 2-5 business days to resolve.</div>
+            </div>
+        </div>
+
+        <div class="dispute-form-card">
+            <h2 class="form-section-title">Raise a Dispute</h2>
+            <p class="form-section-sub">Describe your issue clearly so our team can investigate and resolve it.</p>
+
+            <!-- Payment confirmation -->
+            <div class="payment-info">
+                <div class="payment-icon">💳</div>
+                <div>
+                    <div class="payment-label">Payment confirmed</div>
+                    <div class="payment-val">₹{{ payment.amount }} — {{ payment.get_payment_method_display }}</div>
+                </div>
+            </div>
+
+            <!-- Reason categories -->
+            <div style="margin-bottom:20px;">
+                <span class="form-label">Issue Category</span>
+                <div class="reason-cats">
+                    <div class="reason-cat" onclick="selectCat(this, 'Item not as described')">
+                        <div class="reason-cat-icon">📦</div>
+                        <div><div class="reason-cat-text">Item not as described</div><div class="reason-cat-sub">Different from listing</div></div>
+                    </div>
+                    <div class="reason-cat" onclick="selectCat(this, 'Item not received')">
+                        <div class="reason-cat-icon">🚚</div>
+                        <div><div class="reason-cat-text">Item not received</div><div class="reason-cat-sub">Delivery issue</div></div>
+                    </div>
+                    <div class="reason-cat" onclick="selectCat(this, 'Item damaged')">
+                        <div class="reason-cat-icon">💔</div>
+                        <div><div class="reason-cat-text">Item damaged</div><div class="reason-cat-sub">Arrived in bad condition</div></div>
+                    </div>
+                    <div class="reason-cat" onclick="selectCat(this, 'Seller unresponsive')">
+                        <div class="reason-cat-icon">📵</div>
+                        <div><div class="reason-cat-text">Seller unresponsive</div><div class="reason-cat-sub">No communication</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+                <div>
+                    <label class="form-label" for="reason">Detailed Description</label>
+                    <textarea name="reason" id="reason" class="form-textarea"
+                        placeholder="Describe your issue in detail. Include dates, what was promised, and what actually happened..."
+                        required maxlength="2000" oninput="updateCharCount(this)"></textarea>
+                    <div class="char-count"><span id="charCount">0</span> / 2000</div>
+                </div>
+                <div class="form-actions">
+                    <a href="{% url 'manage_payments' %}" class="btn-cancel">Cancel</a>
+                    <button type="submit" class="btn-submit">🚨 Submit Dispute</button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</main>
+
+<script>
+      if(localStorage.getItem('auctora_dark')==='1'){
+    document.body.classList.add('dark');
+  }
+    function selectCat(el, text) {
+        document.querySelectorAll('.reason-cat').forEach(c => c.classList.remove('selected'));
+        el.classList.add('selected');
+        const textarea = document.getElementById('reason');
+        if (!textarea.value) textarea.value = text + ' — ';
+        textarea.focus();
+    }
+    function updateCharCount(el) { document.getElementById('charCount').textContent = el.value.length; }
+</script>
+</body>
+</html>

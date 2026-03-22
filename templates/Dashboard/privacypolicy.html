@@ -1,0 +1,395 @@
+{% load static %}
+<!DOCTYPE html>
+
+<html lang="en"><head>
+    <link rel="icon" type="image/png" href="{% static 'images/auctora-favicon-32.png' %}"/>
+    <title>Auctora | Privacy Policy</title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Privacy Policy - Auctora Premium Auctions</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          "primary": "#2d1655",
+          "background-light": "#f8f7fb",
+        },
+        fontFamily: { "display": ["Inter", "sans-serif"] },
+        borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+      },
+    },
+  }
+</script>
+<style>
+
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+.sidebar-link:hover { background-color: rgba(45,22,85,0.08); color: #2d1655; }
+.active-link { background-color: rgba(45,22,85,0.12); color: #2d1655; font-weight: 700; }
+
+/* ─── DARK MODE ─── */
+body.dark { background: #13102b !important; color: #f1f0f5 !important; }
+
+/* Header */
+body.dark header { background: #1a1438 !important; border-color: #2d1e50 !important; }
+
+body.dark .brand-name { color: #c4b5fd !important; }
+body.dark header h2 { color: #e9e3ff !important; }
+
+/* Sidebar */
+body.dark aside { background: #13102b !important; }
+body.dark aside h3 { color: #6b5f85 !important; }
+body.dark aside .sidebar-link { color: #a89dc4 !important; }
+body.dark aside .sidebar-link:hover { background: rgba(124,58,237,0.15) !important; color: #c4b5fd !important; }
+body.dark aside .active-link { background: rgba(124,58,237,0.2) !important; color: #c4b5fd !important; }
+body.dark aside .material-symbols-outlined { color: #7c3aed !important; }
+
+/* Main content area */
+body.dark main { background: #13102b !important; }
+body.dark article { color: #a89dc4 !important; }
+body.dark article h1 { color: #c4b5fd !important; }
+body.dark article h2 { color: #c4b5fd !important; }
+body.dark article h3 { color: #c4b5fd !important; }
+body.dark article p { color: #a89dc4 !important; }
+body.dark article li span:not(.material-symbols-outlined) { color: #a89dc4 !important; }
+body.dark article span.text-slate-400 { color: #6b5f85 !important; }
+body.dark article span.text-slate-600 { color: #a89dc4 !important; }
+
+/* Title block meta info */
+body.dark .text-slate-400 { color: #6b5f85 !important; }
+body.dark .text-slate-300 { color: #2d1e50 !important; }
+body.dark .text-primary\/60 { color: rgba(124,58,237,0.7) !important; }
+
+/* Data collection white card */
+body.dark section.bg-white { background: #1c1640 !important; border-color: #2d1e50 !important; }
+body.dark section.bg-white h3 { color: #c4b5fd !important; }
+body.dark section.bg-white p { color: #a89dc4 !important; }
+body.dark section.bg-white .bg-primary\/10 { background: rgba(124,58,237,0.15) !important; }
+body.dark section.bg-white .material-symbols-outlined { color: #7c3aed !important; }
+
+/* Cookie callout */
+body.dark .bg-primary\/5 { background: rgba(124,58,237,0.1) !important; border-color: #7c3aed !important; }
+body.dark .bg-primary\/5 h4 { color: #c4b5fd !important; }
+body.dark .bg-primary\/5 p { color: #a89dc4 !important; }
+body.dark .nav-link:hover, body.dark .nav-link.active { background: rgba(255,255,255,0.12) !important; color: #ffffff !important; }
+/* Check icons */
+body.dark .material-symbols-outlined.text-primary { color: #7c3aed !important; }
+
+/* Bottom actions bar */
+body.dark .border-slate-200 { border-color: #2d1e50 !important; }
+body.dark button.border-primary { border-color: #7c3aed !important; color: #c4b5fd !important; }
+body.dark button.border-primary:hover { background: #7c3aed !important; color: #fff !important; }
+
+/* Page background */
+body.dark .bg-background-light { background: #13102b !important; }
+
+/* Scrollbar */
+body.dark ::-webkit-scrollbar-track { background: #13102b; }
+body.dark ::-webkit-scrollbar-thumb { background: #2d1655; border-radius: 3px; }
+::-webkit-scrollbar { width: 5px; }
+
+/* Footer text — white in dark mode only */
+body.dark footer p,
+body.dark footer span,
+body.dark footer h2,
+body.dark footer h4,
+body.dark footer li,
+body.dark footer a { color: rgba(255,255,255,0.7) !important; }
+body.dark footer a:hover { color: #ffffff !important; }
+body.dark footer .text-slate-400 { color: rgba(255,255,255,0.6) !important; }
+body.dark footer .text-slate-300 { color: rgba(255,255,255,0.8) !important; }
+body.dark footer .text-slate-500 { color: rgba(255,255,255,0.5) !important; }
+body.dark footer h2.text-white,
+body.dark footer a.text-white { color: #ffffff !important; }
+
+.btn-primary { display:inline-flex;align-items:center;gap:6px;background:#2d1655;color:#fff;padding:10px 22px;border-radius:50px;font-size:13.5px;font-weight:600;border:none;cursor:pointer;transition:transform 0.25s,box-shadow 0.25s,background 0.2s;box-shadow:0 4px 16px rgba(45,22,85,0.28);text-decoration:none;font-family:'Inter',sans-serif; }
+.btn-primary:hover { background:#3d2070; box-shadow:0 6px 24px rgba(45,22,85,0.42); }
+.btn-ghost { display:inline-flex;align-items:center;gap:6px;background:transparent;color:#6b7280;padding:10px 20px;border-radius:50px;font-size:13.5px;font-weight:500;border:1px solid #e8e5f0;cursor:pointer;transition:all 0.2s;text-decoration:none;font-family:'Inter',sans-serif; }
+.btn-ghost:hover { background:#e8e5f0;color:#1a1035; }
+
+body.dark .btn-ghost { border-color: #2d1e50 !important; color: #a89dc4 !important; background: transparent !important; }
+body.dark .btn-ghost:hover { background: #2d1e50 !important; color: #f1f0f5 !important; }
+body.dark .btn-primary { background: #3d2070 !important; }
+body.dark .btn-primary:hover { background: #4c1d95 !important; }
+
+.nav-link { font-size:13.5px; font-weight:500; color:#6b7280; padding:6px 12px; border-radius:8px; text-decoration:none; transition:background 0.2s, color 0.2s; }
+.nav-link:hover { background:rgba(45,22,85,0.06); color:#2d1655; font-weight:600; }
+
+
+</style>
+</head>
+<body class="bg-background-light text-slate-900 font-display">
+<div class="relative flex min-h-screen flex-col overflow-x-hidden">
+
+  <!-- ══ HEADER — white ══ -->
+  <header class="sticky top-0 z-50 w-full border-b border-slate-200 bg-white backdrop-blur-md px-6 lg:px-20 py-4 shadow-sm">
+    <div class="mx-auto flex max-w-7xl items-center justify-between">
+      <div class="flex items-center gap-8">
+        <div class="flex items-center gap-3">
+          <div class="brand-icon" style="background: transparent; border: none; box-shadow: none;">
+          <img src="{% static 'images/auctora_logo1.png' %}" alt="Auctora" style="width:32px; height:32px;"/>
+        </div>
+          <h2 class="text-xl font-bold tracking-tight text-primary">Auctora</h2>
+        </div>
+        <nav class="hidden md:flex items-center gap-1">
+  <a href="{% url 'auction_list' %}" class="nav-link">Auctions</a>
+  <a href="#" class="nav-link">Live</a>
+  <a href="{% url 'AboutUs' %}" class="nav-link">About</a>
+  <a href="{% url 'ContactUs' %}" class="nav-link">Contact</a>
+</nav>
+        
+      </div>
+     <div class="flex items-center gap-3">
+  <a href="{% url 'login' %}" class="btn-primary">Login</a>
+  <a href="{% url 'signup' %}" class="btn-primary">Get Started</a>
+  <a href="{% url 'home' %}" class="btn-primary">Home</a>
+  
+</div>
+    </div>
+  </header>
+
+  <main class="mx-auto flex w-full max-w-7xl flex-1 flex-col px-6 lg:px-20 py-10 lg:flex-row lg:gap-12">
+
+    <!-- ══ SIDEBAR ══ -->
+    <aside class="w-full lg:w-64 flex-shrink-0">
+      <div class="sticky top-28 space-y-8">
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-widest text-primary/50 mb-4">Policy Navigation</h3>
+          <nav class="flex flex-col gap-1">
+            <a class="active-link sidebar-link group flex items-center gap-3 rounded-xl px-4 py-3 transition-all" href="#intro">
+              <span class="material-symbols-outlined text-xl text-primary">info</span>
+              <span class="text-sm">Introduction</span>
+            </a>
+            <a class="sidebar-link group flex items-center gap-3 rounded-xl px-4 py-3 text-slate-600 font-medium transition-all" href="#collection">
+              <span class="material-symbols-outlined text-xl">database</span>
+              <span class="text-sm">Data Collection</span>
+            </a>
+            <a class="sidebar-link group flex items-center gap-3 rounded-xl px-4 py-3 text-slate-600 font-medium transition-all" href="#usage">
+              <span class="material-symbols-outlined text-xl">settings_account_box</span>
+              <span class="text-sm">How We Use Data</span>
+            </a>
+            <a class="sidebar-link group flex items-center gap-3 rounded-xl px-4 py-3 text-slate-600 font-medium transition-all" href="#sharing">
+              <span class="material-symbols-outlined text-xl">share</span>
+              <span class="text-sm">Sharing &amp; Transfers</span>
+            </a>
+            <a class="sidebar-link group flex items-center gap-3 rounded-xl px-4 py-3 text-slate-600 font-medium transition-all" href="#rights">
+              <span class="material-symbols-outlined text-xl">shield_person</span>
+              <span class="text-sm">Your Legal Rights</span>
+            </a>
+            <a class="sidebar-link group flex items-center gap-3 rounded-xl px-4 py-3 text-slate-600 font-medium transition-all" href="#contact">
+              <span class="material-symbols-outlined text-xl">mail</span>
+              <span class="text-sm">Contact Support</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Help card — purple -->
+        <div class="rounded-2xl bg-primary p-6 text-white hidden lg:block">
+          <p class="text-xs font-bold uppercase tracking-wider mb-2 text-white/70">Need help?</p>
+          <p class="text-sm text-white/70 mb-4 leading-relaxed">Our legal team is available to clarify any privacy concerns.</p>
+          <button class="w-full rounded-lg bg-white text-primary py-2 text-xs font-bold hover:bg-slate-100 transition-colors">
+            Request Consultation
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ══ MAIN CONTENT ══ -->
+    <article class="flex-1 mt-8 lg:mt-0">
+
+      <!-- Title block -->
+      <div class="mb-12">
+        <div class="flex items-center gap-2 text-xs font-bold text-primary/60 uppercase tracking-widest mb-4">
+          <span>Legal Center</span>
+          <span class="text-slate-300">/</span>
+          <span>Privacy &amp; Security</span>
+        </div>
+        <h1 class="text-4xl lg:text-5xl font-bold text-primary mb-6">Privacy Policy</h1>
+        <div class="flex items-center gap-4 text-sm text-slate-400">
+          <span class="flex items-center gap-1">
+            <span class="material-symbols-outlined text-sm">calendar_today</span>
+            Effective Date: Jan 15, 2024
+          </span>
+          <span class="h-1 w-1 rounded-full bg-slate-300"></span>
+          <span class="flex items-center gap-1">
+            <span class="material-symbols-outlined text-sm">update</span>
+            Version 4.2
+          </span>
+        </div>
+      </div>
+
+      <!-- Hero banner — purple -->
+      <div class="relative mb-12 overflow-hidden rounded-3xl bg-primary h-[280px]">
+        <div class="absolute inset-0 bg-gradient-to-tr from-primary via-primary/80 to-transparent"></div>
+        <!-- subtle dot pattern -->
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 32px 32px;"></div>
+        <img alt="Privacy and Security concept" class="h-full w-full object-cover mix-blend-overlay opacity-30"
+             src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdqB2-PEEgEolnV7Lgbdnbk7D_bdwaTCWbEDQTlu6pc21TAbPuedvtWpWOYgG34iSzdKTrWgMbgA12dIGtAufIFuVCImLcs1VojXHAN5pR9SoXIcXg6AoatJRs_nr838PoI54B1clRwA_LKAo45BD0UtLaNGRo8yWWumfus8G4m4wkGQGO85QbE2pEpl-pT9Mzh7x5CgJFzZXNHyO4VarbyRV4sIssl7v1MNApl5XkQchLq-Yg2BprAHBiosPsjz8q_WSiU3dqgysy"/>
+        <div class="absolute bottom-8 left-10 max-w-lg">
+          <h2 class="text-2xl font-bold text-white mb-2">Trust and Integrity in Every Bid</h2>
+          <p class="text-white/70 text-sm">At Auctora, we safeguard your data with the same level of care and exclusivity we give our premium auctions.</p>
+        </div>
+      </div>
+
+      <!-- Policy sections -->
+      <div class="space-y-12 text-slate-600 leading-relaxed">
+
+        <!-- 1. Introduction -->
+        <section id="intro">
+          <h2 class="text-2xl font-bold text-primary mb-6 flex items-center gap-3">
+            <span class="h-8 w-1 bg-primary rounded-full"></span>
+            1. Introduction
+          </h2>
+          <p class="mb-4">Welcome to Auctora. Your privacy is paramount to our operation. This Privacy Policy describes how we collect, use, process, and disclose your information, including personal information, in conjunction with your access to and use of the Auctora Platform.</p>
+          <p>When this policy mentions "Auctora," "we," "us," or "our," it refers to the Auctora company that is responsible for your information under this Privacy Policy.</p>
+        </section>
+
+        <!-- 2. Data Collection -->
+        <section class="p-8 rounded-3xl bg-white border border-slate-200 shadow-sm" id="collection">
+          <h2 class="text-2xl font-bold text-primary mb-6 flex items-center gap-3">
+            <span class="h-8 w-1 bg-primary rounded-full"></span>
+            2. Information We Collect
+          </h2>
+          <div class="grid md:grid-cols-2 gap-8">
+            <div class="space-y-4">
+              <div class="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined">person</span>
+              </div>
+              <h3 class="font-bold text-primary">Account Information</h3>
+              <p class="text-sm text-slate-500">When you register, we require certain information such as your first name, last name, email address, and date of birth to verify eligibility for premium auctions.</p>
+            </div>
+            <div class="space-y-4">
+              <div class="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined">credit_card</span>
+              </div>
+              <h3 class="font-bold text-primary">Financial Data</h3>
+              <p class="text-sm text-slate-500">To participate in high-value bidding, we collect banking details and identity verification documents through our secure, encrypted partners.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. How We Use Data -->
+        <section id="usage">
+          <h2 class="text-2xl font-bold text-primary mb-6 flex items-center gap-3">
+            <span class="h-8 w-1 bg-primary rounded-full"></span>
+            3. How We Use Data
+          </h2>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-4">
+              <span class="material-symbols-outlined text-primary mt-1 flex-shrink-0">check_circle</span>
+              <span>To facilitate bidding processes and ensure the authenticity of all participants.</span>
+            </li>
+            <li class="flex items-start gap-4">
+              <span class="material-symbols-outlined text-primary mt-1 flex-shrink-0">check_circle</span>
+              <span>To provide customer support and personalized auction alerts based on your interests.</span>
+            </li>
+            <li class="flex items-start gap-4">
+              <span class="material-symbols-outlined text-primary mt-1 flex-shrink-0">check_circle</span>
+              <span>To maintain the security and integrity of our platform through fraud detection and prevention.</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Cookie notice callout -->
+        <div class="bg-primary/5 border-l-4 border-primary p-6 rounded-r-xl">
+          <h4 class="font-bold text-primary mb-2 text-sm">Notice on Cookies</h4>
+          <p class="text-sm italic text-slate-600">Our platform uses advanced biometric session tracking and cookies to maintain the highest level of security during live e-auctions. By continuing to browse, you consent to these security measures.</p>
+        </div>
+
+      </div>
+
+      <!-- Bottom actions -->
+      <div class="mt-20 pt-10 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-6">
+        <p class="text-sm text-slate-400 italic">Do you have questions about a specific clause?</p>
+        <div class="flex gap-4">
+          <button class="px-6 py-2 border-2 border-primary rounded-full text-sm font-bold text-primary hover:bg-primary hover:text-white transition-all">Download PDF</button>
+          <button class="px-6 py-2 bg-primary text-white rounded-full text-sm font-bold shadow-lg shadow-primary/20 transition-all hover:bg-primary/90">Accept Policy</button>
+        </div>
+      </div>
+
+    </article>
+  </main>
+
+  <!-- ══ FOOTER — purple ══ -->
+  <footer class="bg-primary pt-16 pb-10 text-white border-t border-white/10">
+    <div class="mx-auto max-w-7xl px-6 lg:px-20">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+
+        <!-- Brand -->
+        <div class="space-y-5">
+          <div class="flex items-center gap-3">
+            <div class="size-8 bg-white/10 rounded-lg flex items-center justify-center border border-white/20">
+              <span class="material-symbols-outlined text-white text-xl">gavel</span>
+            </div>
+            <h2 class="text-xl font-bold tracking-tight text-white">Auctora</h2>
+          </div>
+          <p class="text-slate-400 text-sm leading-relaxed">The global standard for premium luxury auctions. Providing transparency, security, and exclusivity since 2018.</p>
+          <div class="flex gap-3">
+            <a class="size-9 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 border border-white/20 transition-all" href="#">
+              <span class="material-symbols-outlined text-lg">share</span>
+            </a>
+            <a class="size-9 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 border border-white/20 transition-all" href="#">
+              <span class="material-symbols-outlined text-lg">public</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Platform -->
+        <div>
+          <h4 class="font-bold mb-5 text-slate-300 text-sm uppercase tracking-widest">Platform</h4>
+          <ul class="space-y-3 text-sm text-slate-400">
+            <li><a class="hover:text-white transition-colors" href="#">Current Auctions</a></li>
+            <li><a class="hover:text-white transition-colors" href="#">Past Results</a></li>
+            <li><a class="hover:text-white transition-colors" href="#">Seller Guide</a></li>
+            <li><a class="hover:text-white transition-colors" href="#">Buyer Verification</a></li>
+          </ul>
+        </div>
+
+        <!-- Resources -->
+        <div>
+          <h4 class="font-bold mb-5 text-slate-300 text-sm uppercase tracking-widest">Resources</h4>
+          <ul class="space-y-3 text-sm text-slate-400">
+            <li><a class="hover:text-white transition-colors" href="#">Market Reports</a></li>
+            <li><a class="hover:text-white transition-colors" href="#">Luxury Indices</a></li>
+            <li><a class="hover:text-white transition-colors" href="#">Press Room</a></li>
+            <li><a class="hover:text-white transition-colors" href="#">Community</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal -->
+        <div>
+          <h4 class="font-bold mb-5 text-slate-300 text-sm uppercase tracking-widest">Legal</h4>
+          <ul class="space-y-3 text-sm text-slate-400">
+            <!-- <a href="{% url 'privacypolicy' %}"> -->
+            <li><a class="text-white font-semibold" href="{% url 'privacypolicy' %}">Privacy Policy</a></li>
+            <!-- <a href="{% url 'termsofservice' %}"> -->
+            <li><a class="hover:text-white transition-colors" href="{% url 'termsofservice' %}">Terms of Service</a></li>
+            <li><a class="hover:text-white transition-colors" href="#">Bidding Policy</a></li>
+            <li><a class="hover:text-white transition-colors" href="#">Cookie Settings</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500 uppercase tracking-widest">
+        <p>© 2026 Auctora International Ltd. All Rights Reserved.</p>
+        <div class="flex gap-8">
+          <a class="hover:text-white transition-colors" href="#">Global Presence</a>
+          <a class="hover:text-white transition-colors" href="#">Responsible Sourcing</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</body>
+<script>
+  if(localStorage.getItem('auctora_dark')==='1'){
+    document.body.classList.add('dark');
+  }
+</script>
+</html>

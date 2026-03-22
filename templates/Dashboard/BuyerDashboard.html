@@ -1,0 +1,1143 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="icon" type="image/png" href="{% static 'images/auctora-favicon-32.png' %}"/>
+    <title>Auctora — Buyer Dashboard</title>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Auctora — Buyer Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --sidebar-bg: #2d1655;
+      --primary: #2d1655;
+      --primary-hover: #3d2070;
+      --accent-purple: #7c3aed;
+      --main-bg: #f7f6f8;
+      --card-bg: #ffffff;
+      --text-dark: #1a1035;
+      --text-mid: #6b7280;
+      --text-light: #9ca3af;
+      --border: #e8e5f0;
+      --green: #10b981;
+      --orange: #f59e0b;
+      --red: #ef4444;
+      --blue: #3b82f6;
+      --topbar-bg: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--main-bg);
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── Animations ─── */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-24px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes rowIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse-live {
+      0%,100% { box-shadow: 0 0 0 0 rgba(16,185,129,0.45); }
+      50%      { box-shadow: 0 0 0 5px rgba(16,185,129,0); }
+    }
+    @keyframes pulse-soon {
+      0%,100% { box-shadow: 0 0 0 0 rgba(245,158,11,0.45); }
+      50%      { box-shadow: 0 0 0 5px rgba(245,158,11,0); }
+    }
+    @keyframes pulse-winning {
+      0%,100% { box-shadow: 0 0 0 0 rgba(59,130,246,0.45); }
+      50%      { box-shadow: 0 0 0 5px rgba(59,130,246,0); }
+    }
+    @keyframes dot-pulse {
+      0%,100% { transform: scale(1); opacity: 1; }
+      50%      { transform: scale(1.5); opacity: 0.7; }
+    }
+    @keyframes heartbeat {
+      0%,100% { transform: scale(1); }
+      50%      { transform: scale(1.2); }
+    }
+
+    /* ─── Layout ─── */
+    .layout { display: flex; min-height: 100vh; }
+
+    /* ─── Topbar ─── */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; height: 56px;
+      background: var(--topbar-bg);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center;
+      padding: 0 20px 0 0;
+      z-index: 200;
+      animation: fadeIn 0.5s both;
+      box-shadow: 0 1px 8px rgba(45,22,85,0.06);
+    }
+    .topbar-brand {
+      width: 260px; display: flex; align-items: center; gap: 10px;
+      padding: 0 20px; border-right: 1px solid var(--border);
+      height: 100%; flex-shrink: 0;
+    }
+    .brand-icon {
+      width: 32px; height: 32px; background: var(--primary);
+      border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    }
+    .brand-icon svg { width: 18px; height: 18px; }
+    .brand-name { font-size: 18px; font-weight: 700; color: var(--primary); letter-spacing: -0.3px; }
+
+    .topbar-right {
+      flex: 1; display: flex; align-items: center; justify-content: flex-end; gap: 12px;
+      padding: 0 16px;
+    }
+    .search-wrap {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--main-bg); border: 1px solid var(--border);
+      border-radius: 20px; padding: 7px 16px;
+      font-size: 13px; color: var(--text-mid); width: 260px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .search-wrap:focus-within {
+      border-color: var(--accent-purple);
+      box-shadow: 0 0 0 3px rgba(124,58,237,0.1);
+    }
+    .search-wrap input {
+      border: none; outline: none; background: transparent;
+      font-size: 13px; color: var(--text-dark); width: 100%;
+      font-family: 'Inter', sans-serif;
+    }
+    .search-wrap input::placeholder { color: var(--text-light); }
+    .search-wrap svg { flex-shrink: 0; opacity: 0.4; }
+
+    .topbar-icon {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--main-bg); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: background 0.2s, transform 0.2s cubic-bezier(0.34,1.56,0.64,1);
+      color: var(--text-mid); position: relative;
+    }
+    .topbar-icon:hover { background: var(--border); transform: scale(1.08); }
+    .notif-dot {
+      position: absolute; top: 7px; right: 7px;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--red); border: 1.5px solid #fff;
+    }
+    .avatar-circle {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent-purple));
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700; color: #fff;
+      transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .avatar-circle:hover { transform: scale(1.08); }
+
+    /* ─── Sidebar ─── */
+    .sidebar {
+      width: 260px; min-height: 100vh;
+      background: var(--sidebar-bg);
+      position: fixed; top: 0; left: 0; bottom: 0;
+      z-index: 100; padding-top: 56px;
+      display: flex; flex-direction: column;
+      animation: slideInLeft 0.55s cubic-bezier(0.22,1,0.36,1) both;
+      box-shadow: 2px 0 20px rgba(45,22,85,0.15);
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .sidebar-nav { padding: 14px 10px; flex: 1; }
+
+    .nav-section-label {
+      font-size: 10px; font-weight: 600; letter-spacing: 1.5px;
+      text-transform: uppercase; color: rgba(255,255,255,0.28);
+      padding: 6px 14px 4px;
+    }
+
+    .nav-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 9px 14px; border-radius: 10px;
+      cursor: pointer; color: rgba(255,255,255,0.65);
+      font-size: 13px; font-weight: 500;
+      position: relative;
+      transition: background 0.25s ease, color 0.2s,
+                  transform 0.25s cubic-bezier(0.34,1.56,0.64,1);
+      margin-bottom: 2px;
+      animation: slideInLeft 0.45s both;
+      text-decoration: none;
+    }
+    .nav-item:nth-child(1) { animation-delay: 0.10s; }
+    .nav-item:nth-child(2) { animation-delay: 0.16s; }
+    .nav-item:nth-child(3) { animation-delay: 0.22s; }
+    .nav-item:nth-child(4) { animation-delay: 0.28s; }
+    .nav-item:nth-child(5) { animation-delay: 0.34s; }
+    .nav-item:nth-child(6) { animation-delay: 0.40s; }
+
+    .nav-item .nav-icon {
+      font-size: 16px; width: 20px; text-align: center; flex-shrink: 0;
+      transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .nav-item:hover { background: rgba(255,255,255,0.07); color: #fff; transform: translateX(3px) scale(1.02); }
+    .nav-item:hover .nav-icon { transform: scale(1.2) rotate(-6deg); }
+    .nav-item.active {
+      background: #fff; color: var(--primary); font-weight: 600;
+      box-shadow: 0 4px 16px rgba(45,22,85,0.2);
+    }
+    .nav-item.active .nav-icon { transform: scale(1.1); }
+    .nav-item.active:hover { transform: none; }
+
+    .nav-badge {
+      margin-left: auto; background: var(--red); color: #fff;
+      font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 20px;
+      min-width: 20px; text-align: center;
+    }
+    .nav-badge.purple { background: var(--accent-purple); }
+
+    .sidebar-divider { height: 1px; background: rgba(255,255,255,0.08); margin: 8px 14px; }
+
+    /* ─── Sidebar Bottom ─── */
+    .sidebar-bottom {
+      padding: 10px 10px 14px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      animation: slideInLeft 0.5s 0.42s both;
+    }
+    .sidebar-settings-row { padding: 0 0 8px 0; }
+    .settings-icon-btn {
+      display: flex; align-items: center; gap: 10px;
+      padding: 11px 14px; border-radius: 10px; width: 100%;
+      color: rgba(255,255,255,0.6); font-size: 13.5px; font-weight: 500;
+      cursor: pointer; border: none;
+      background: rgba(255,255,255,0.06);
+      transition: background 0.25s, color 0.2s, transform 0.25s cubic-bezier(0.34,1.56,0.64,1);
+      font-family: 'Inter', sans-serif;
+    }
+    .settings-icon-btn:hover { background: rgba(255,255,255,0.12); color: #fff; transform: translateX(3px) scale(1.02); }
+    .settings-icon-btn svg { transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1); flex-shrink: 0; }
+    .settings-icon-btn:hover svg { transform: rotate(65deg); }
+
+    .sidebar-profile-card {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px; padding: 12px 14px;
+      display: flex; align-items: center; gap: 10px; cursor: pointer;
+      transition: background 0.2s, transform 0.2s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .sidebar-profile-card:hover { background: rgba(255,255,255,0.13); transform: scale(1.01); }
+    .profile-avatar-card {
+      width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.25), rgba(255,255,255,0.1));
+      border: 1px solid rgba(255,255,255,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; font-weight: 700; color: #fff;
+    }
+    .profile-info { flex: 1; min-width: 0; }
+    .profile-info .name { font-size: 13px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .profile-info .tier { font-size: 11px; color: rgba(255,255,255,0.45); margin-top: 1px; }
+    .logout-btn {
+      width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: rgba(255,255,255,0.4);
+      transition: background 0.2s, color 0.2s, transform 0.25s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .logout-btn:hover { background: rgba(239,68,68,0.18); color: #fca5a5; border-color: rgba(239,68,68,0.3); transform: scale(1.1); }
+
+    /* ─── Main ─── */
+    .main {
+      margin-left: 260px; padding-top: 56px;
+      flex: 1; background: var(--main-bg); min-height: 100vh;
+      animation: fadeIn 0.6s 0.2s both;
+    }
+    .page-content { padding: 28px; }
+
+    /* ─── Page Header ─── */
+    .page-header {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      margin-bottom: 24px; animation: fadeInUp 0.5s 0.25s both;
+    }
+    .page-header h1 { font-size: 26px; font-weight: 800; color: var(--text-dark); letter-spacing: -0.5px; }
+    .page-header p { font-size: 13.5px; color: var(--text-mid); margin-top: 4px; }
+
+    /* ─── Buttons ─── */
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--primary); color: #fff;
+      padding: 11px 22px; border-radius: 50px;
+      font-size: 13.5px; font-weight: 600; border: none; cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s, background 0.2s;
+      box-shadow: 0 4px 16px rgba(45,22,85,0.3); white-space: nowrap;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-primary:hover { transform: scale(1.045); background: var(--primary-hover); box-shadow: 0 6px 24px rgba(45,22,85,0.45); }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: transparent; color: var(--text-mid);
+      padding: 8px 16px; border-radius: 8px;
+      font-size: 13px; font-weight: 500;
+      border: 1px solid var(--border); cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1), background 0.2s, color 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-ghost:hover { background: var(--border); color: var(--text-dark); transform: scale(1.03); }
+
+    .btn-bid {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: var(--primary); color: #fff;
+      padding: 7px 16px; border-radius: 50px;
+      font-size: 12.5px; font-weight: 600; border: none; cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s, background 0.2s;
+      box-shadow: 0 3px 10px rgba(45,22,85,0.25);
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-bid:hover { transform: scale(1.06); background: var(--primary-hover); box-shadow: 0 5px 18px rgba(45,22,85,0.4); }
+
+    .btn-watch {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.2);
+      cursor: pointer; color: #ef4444;
+      transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1), background 0.2s;
+    }
+    .btn-watch:hover { background: rgba(239,68,68,0.15); transform: scale(1.1); }
+    .btn-watch svg { animation: heartbeat 2s infinite; }
+
+    /* ─── Stats ─── */
+    .stats-row {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+      margin-bottom: 26px;
+    }
+    .stat-card {
+      background: var(--card-bg); border-radius: 14px;
+      padding: 20px 22px; border: 1px solid var(--border);
+      transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), box-shadow 0.3s;
+      animation: fadeInUp 0.5s both; cursor: default;
+    }
+    .stat-card:nth-child(1) { animation-delay: 0.18s; }
+    .stat-card:nth-child(2) { animation-delay: 0.26s; }
+    .stat-card:nth-child(3) { animation-delay: 0.34s; }
+    .stat-card:nth-child(4) { animation-delay: 0.42s; }
+    .stat-card:hover { transform: translateY(-4px) scale(1.01); box-shadow: 0 10px 36px rgba(45,22,85,0.1); }
+    .stat-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .stat-icon-wrap {
+      width: 40px; height: 40px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; font-size: 19px;
+      transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .stat-card:hover .stat-icon-wrap { transform: scale(1.12) rotate(-6deg); }
+    .stat-trend { font-size: 11.5px; font-weight: 600; }
+    .trend-green { color: var(--green); }
+    .trend-purple { color: var(--accent-purple); }
+    .trend-blue { color: var(--blue); }
+    .trend-orange { color: var(--orange); }
+    .stat-label { font-size: 10.5px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--text-light); margin-bottom: 5px; }
+    .stat-value { font-size: 28px; font-weight: 800; color: var(--text-dark); letter-spacing: -0.5px; }
+
+    /* ─── Content Grid ─── */
+    .content-grid {
+      display: grid; grid-template-columns: 1fr 300px; gap: 22px;
+      animation: fadeInUp 0.5s 0.4s both;
+    }
+
+    /* ─── Panel Card ─── */
+    .panel-card {
+      background: var(--card-bg); border-radius: 14px;
+      border: 1px solid var(--border); overflow: hidden;
+    }
+    .panel-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 22px 14px;
+    }
+    .panel-title { font-size: 16px; font-weight: 700; color: var(--text-dark); }
+
+    /* ─── Tabs ─── */
+    .tab-row {
+      display: flex; gap: 2px; padding: 0 22px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .tab {
+      padding: 10px 16px; font-size: 12.5px; font-weight: 600;
+      color: var(--text-light); cursor: pointer; border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+      white-space: nowrap;
+    }
+    .tab:hover { color: var(--text-dark); }
+    .tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+    /* ─── Table ─── */
+    table { width: 100%; border-collapse: collapse; }
+    thead th {
+      padding: 10px 18px; font-size: 10.5px; font-weight: 600;
+      letter-spacing: 1px; text-transform: uppercase; color: var(--text-light);
+      text-align: left; background: #faf9fb;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      opacity: 0; animation: rowIn 0.4s forwards;
+      transition: background 0.18s; cursor: pointer;
+    }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:nth-child(1) { animation-delay: 0.44s; }
+    tbody tr:nth-child(2) { animation-delay: 0.52s; }
+    tbody tr:nth-child(3) { animation-delay: 0.60s; }
+    tbody tr:nth-child(4) { animation-delay: 0.68s; }
+    tbody tr:hover { background: #f9f8fc; }
+    tbody td { padding: 13px 18px; font-size: 13px; color: var(--text-dark); vertical-align: middle; }
+
+    .item-cell { display: flex; align-items: center; gap: 11px; }
+    .item-thumb {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #2d1655, #7c3aed);
+      display: flex; align-items: center; justify-content: center; font-size: 18px;
+      border: 1px solid var(--border);
+    }
+    .item-name { font-size: 13px; font-weight: 600; color: var(--text-dark); }
+    .item-cat { font-size: 11px; color: var(--text-light); margin-top: 1px; }
+
+    /* ─── Badges ─── */
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 12px; font-weight: 600; padding: 3px 0;
+    }
+    .badge-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .badge-live { color: var(--green); }
+    .badge-live .badge-dot { background: var(--green); animation: dot-pulse 2s infinite, pulse-live 2s infinite; }
+    .badge-soon { color: var(--orange); }
+    .badge-soon .badge-dot { background: var(--orange); animation: dot-pulse 2s infinite, pulse-soon 2s infinite; }
+    .badge-winning { color: var(--blue); }
+    .badge-winning .badge-dot { background: var(--blue); animation: dot-pulse 2s infinite, pulse-winning 2s infinite; }
+    .badge-outbid { color: var(--red); }
+    .badge-outbid .badge-dot { background: var(--red); }
+    .badge-won { color: var(--green); }
+    .badge-won .badge-dot { background: var(--green); }
+    .badge-pill {
+      display: inline-flex; align-items: center;
+      padding: 3px 10px; border-radius: 20px;
+      font-size: 11.5px; font-weight: 600;
+    }
+    .pill-won { background: rgba(16,185,129,0.1); color: var(--green); }
+    .pill-outbid { background: rgba(239,68,68,0.1); color: var(--red); }
+    .pill-pending { background: rgba(245,158,11,0.1); color: var(--orange); }
+
+    .price-cell { font-size: 14px; font-weight: 700; color: var(--text-dark); }
+    .my-bid { font-size: 12px; color: var(--text-light); margin-top: 2px; }
+    .time-cell { font-size: 13px; color: var(--text-mid); }
+
+    .actions-cell { display: flex; align-items: center; gap: 8px; }
+
+    /* ─── Sidebar Panel (right) ─── */
+    .side-panel { display: flex; flex-direction: column; gap: 18px; }
+
+    .mini-panel {
+      background: var(--card-bg); border-radius: 14px;
+      border: 1px solid var(--border); overflow: hidden;
+    }
+    .mini-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .mini-title { font-size: 14px; font-weight: 700; color: var(--text-dark); }
+    .mini-link { font-size: 12px; color: var(--accent-purple); font-weight: 500; cursor: pointer; text-decoration: none; }
+    .mini-link:hover { text-decoration: underline; }
+
+    /* Watchlist items */
+    .watch-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 18px; border-bottom: 1px solid var(--border);
+      transition: background 0.18s; cursor: pointer;
+      opacity: 0; animation: rowIn 0.4s forwards;
+    }
+    .watch-item:nth-child(1) { animation-delay: 0.48s; }
+    .watch-item:nth-child(2) { animation-delay: 0.55s; }
+    .watch-item:nth-child(3) { animation-delay: 0.62s; }
+    .watch-item:last-child { border-bottom: none; }
+    .watch-item:hover { background: rgba(124,58,237,0.06); }
+    body.dark .watch-item:hover { background: rgba(124,58,237,0.08) !important; }
+    .watch-thumb {
+      width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0;
+      background: linear-gradient(135deg, #2d1655, #7c3aed);
+      display: flex; align-items: center; justify-content: center; font-size: 16px;
+    }
+    .watch-info { flex: 1; min-width: 0; }
+    .watch-name { font-size: 12.5px; font-weight: 600; color: var(--text-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .watch-price { font-size: 11.5px; color: var(--text-mid); margin-top: 1px; }
+    .watch-time { font-size: 11px; color: var(--orange); font-weight: 600; white-space: nowrap; }
+
+    /* Activity feed */
+    .activity-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 12px 18px; border-bottom: 1px solid var(--border);
+      opacity: 0; animation: rowIn 0.4s forwards;
+    }
+    .activity-item:nth-child(1) { animation-delay: 0.5s; }
+    .activity-item:nth-child(2) { animation-delay: 0.57s; }
+    .activity-item:nth-child(3) { animation-delay: 0.64s; }
+    .activity-item:last-child { border-bottom: none; }
+    .activity-dot {
+      width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 5px;
+    }
+    .dot-green { background: var(--green); }
+    .dot-red { background: var(--red); }
+    .dot-blue { background: var(--blue); }
+    .dot-orange { background: var(--orange); }
+    .activity-text .title { font-size: 12.5px; font-weight: 600; color: var(--text-dark); line-height: 1.4; }
+    .activity-text .subtitle { font-size: 11.5px; color: var(--text-light); margin-top: 2px; }
+    .activity-time { margin-left: auto; font-size: 11px; color: var(--text-light); white-space: nowrap; padding-top: 2px; }
+
+    /* ─── Browse section ─── */
+    .browse-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+      padding: 18px;
+    }
+    .browse-card {
+      border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+      cursor: pointer; transition: transform 0.25s cubic-bezier(0.22,1,0.36,1), box-shadow 0.25s, border-color 0.2s;
+      opacity: 0; animation: fadeInUp 0.4s forwards;
+    }
+    .browse-card:nth-child(1) { animation-delay: 0.45s; }
+    .browse-card:nth-child(2) { animation-delay: 0.52s; }
+    .browse-card:nth-child(3) { animation-delay: 0.59s; }
+    .browse-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(45,22,85,0.12); border-color: rgba(124,58,237,0.25); }
+    .browse-img {
+      height: 90px; background: linear-gradient(135deg, #2d1655 0%, #7c3aed 100%);
+      display: flex; align-items: center; justify-content: center; font-size: 32px;
+    }
+    .browse-body { padding: 10px 12px; }
+    .browse-name { font-size: 12px; font-weight: 600; color: var(--text-dark); margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .browse-price { font-size: 13px; font-weight: 700; color: var(--text-dark); }
+    .browse-meta { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; }
+    .browse-bids { font-size: 11px; color: var(--text-light); }
+    .browse-time { font-size: 11px; color: var(--orange); font-weight: 600; }
+    body.dark .browse-price { color: #ffffff !important; }
+    /* ─── Hidden sections (tab switching) ─── */
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* ─── Scrollbar ─── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--main-bg); }
+    ::-webkit-scrollbar-thumb { background: #d5cee8; border-radius: 3px; }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 1100px) {
+      .stats-row { grid-template-columns: repeat(2,1fr); }
+      .content-grid { grid-template-columns: 1fr; }
+      .browse-grid { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-260px); }
+      .main { margin-left: 0; }
+      .page-content { padding: 16px; }
+      .stats-row { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── TOPBAR ─── -->
+<header class="topbar">
+  <div class="topbar-brand">
+    <div class="brand-icon" style="background: transparent;">
+        <img src="{% static 'images/auctora_logo1.png' %}" alt="Auctora" style="width:32px; height:32px; object-fit:contain;"/>
+    </div>
+    
+    <span class="brand-name">Auctora</span>
+    <span style="font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; padding:3px 10px; border-radius:6px; background:#2d1655; color:white;">
+    {{ request.user.Role }}
+</span>
+  </div>
+  <div class="topbar-right">
+    <div class="search-wrap">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" placeholder="Search auctions..."/>
+    </div>
+    <div class="topbar-icon" style="position:relative;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <div class="notif-dot"></div>
+    </div>
+    <!-- User Profile -->
+<div style="display:flex; align-items:center; gap:10px; margin-left:8px;">
+
+  <div style="text-align:right;">
+    <div style="font-size:13px; font-weight:600; color:var(--text-dark);">
+      {{ request.user.First_name }} {{ request.user.Last_name }}
+    </div>
+    <div style="font-size:11px; color:var(--text-light);">
+      {{ request.user.Role }}
+    </div>
+  </div>
+
+  <div class="avatar-circle" style="background:none; padding:0;">
+  {% with request.user.Gender|lower as gender %}
+    {% if gender == "male" %}
+        <img src="{% static 'images/male.png' %}" 
+             style="width:36px; height:36px; border-radius:50%; object-fit:cover;">
+    {% elif gender == "female" %}
+        <img src="{% static 'images/female.png' %}" 
+             style="width:36px; height:36px; border-radius:50%; object-fit:cover;">
+    {% else %}
+        <div class="avatar-circle">
+            {{ request.user.First_name|first|upper }}
+        </div>
+    {% endif %}
+{% endwith %}
+  </div>
+
+</div>
+    
+  </div>
+</header>
+
+<!-- ─── SIDEBAR ─── -->
+<aside class="sidebar">
+  <nav class="sidebar-nav">
+
+    <div class="nav-section-label">Main</div>
+
+    <a href="{% url 'BuyerDashboard' %}" class="nav-item {% if request.resolver_match.url_name == 'BuyerDashboard' %}active{% endif %}">
+      <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span>
+      Dashboard
+    </a>
+
+    <a href="{% url 'auction_list' %}" class="nav-item {% if request.resolver_match.url_name == 'auction_list' %}active{% endif %}">
+      <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 10c-.83 0-1.5-.67-1.5-1.5v-5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5z"/><path d="M20.5 10H19V8.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/><path d="M9.5 14c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5S8 21.33 8 20.5v-5c0-.83.67-1.5 1.5-1.5z"/><path d="M3.5 14H5v1.5c0 .83-.67 1.5-1.5 1.5S2 16.33 2 15.5 2.67 14 3.5 14z"/></svg></span>
+      Browse Auctions
+      <span class="nav-badge purple">New</span>
+    </a>
+
+    <a href="{% url 'buyer_profile' %}" class="nav-item {% if request.resolver_match.url_name == 'buyer_profile' %}active{% endif %}">
+      <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+      My Profile
+    </a>
+
+    <div class="sidebar-divider"></div>
+    <div class="nav-section-label">Account</div>
+
+    <a href="{% url 'manage_bids' %}" class="nav-item {% if request.resolver_match.url_name == 'manage_bids' %}active{% endif %}">
+      <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+      My Bids
+      
+    </a>
+
+    <a href="{% url 'manage_watchlist' %}" class="nav-item {% if request.resolver_match.url_name == 'manage_watchlist' %}active{% endif %}">
+      <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
+      Watchlist
+      
+    </a>
+
+    <a href="{% url 'purchase_history' %}" class="nav-item">
+      <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span>
+      Purchase History
+    </a>
+
+    <a href="{% url 'manage_reviews' %}" class="nav-item {% if request.resolver_match.url_name == 'manage_reviews' %}active{% endif %}">
+      <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+      Reviews
+      
+    </a>
+
+    <a href="{% url 'manage_notifications' %}" class="nav-item {% if request.resolver_match.url_name == 'manage_notifications' %}active{% endif %}">
+      <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+      Notifications
+      
+    </a>
+
+    <a href="{% url 'manage_disputes' %}" class="nav-item {% if request.resolver_match.url_name == 'manage_disputes' %}active{% endif %}">
+      <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+      Disputes
+      
+    </a>
+
+    <a href="{% url 'manage_payments' %}" class="nav-item {% if request.resolver_match.url_name == 'manage_payments' %}active{% endif %}">
+      <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+      Payments
+      
+    </a>
+
+    
+
+</nav>
+
+  <!-- ─── Sidebar Bottom ─── -->
+  <div class="sidebar-bottom">
+    <a href="{% url 'setting' %}" class="nav-item">
+    <span class="nav-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+    </span>
+    Settings
+</a>
+    <div class="sidebar-profile-card">
+      <div class="profile-avatar-card" style="background:none; border:none; padding:0;">
+  {% if request.user.Gender == "Male" %}
+      <img src="{% static 'images/male.png' %}" 
+           style="width:36px; height:36px; border-radius:50%; object-fit:cover;">
+  {% elif request.user.Gender == "Female" %}
+      <img src="{% static 'images/female.png' %}" 
+           style="width:36px; height:36px; border-radius:50%; object-fit:cover;">
+  {% else %}
+      {{ request.user.First_name|first }}
+  {% endif %}
+</div>
+
+<div class="profile-info">
+  <div class="name">
+    {{ request.user.First_name }} {{ request.user.Last_name }}
+  </div>
+  <div class="tier">
+    {{ request.user.Role }}
+  </div>
+</div>
+
+<div class="logout-btn" title="Logout" 
+     onclick="window.location.href='{% url 'logout' %}'">
+      <div class="logout-btn" title="Logout" onclick="window.location.href='{% url 'login' %}'">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ─── MAIN ─── -->
+<main class="main">
+  <div class="page-content">
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <div>
+        <h1>Buyer Dashboard</h1>
+        <p>
+  Welcome back, {{ request.user.First_name }} — you have {{ active_bids_count }} active bid{{ active_bids_count|pluralize }} and {{ ending_soon_count }} auction{{ ending_soon_count|pluralize }} ending soon.
+</p>
+      </div>
+      <a href="{% url 'auction_list' %}" class="btn-primary" style="text-decoration:none;">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    Browse Auctions
+</a>
+    </div>
+
+    <!-- Stats -->
+ <div class="stats-row">
+    <div class="stat-card">
+        <div class="stat-top"><div class="stat-icon-wrap" style="background:#eff6ff;">🎯</div><span class="stat-trend trend-blue">All time</span></div>
+        <div class="stat-label">Total Bids Placed</div>
+        <div class="stat-value">{{ total_bids }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-top"><div class="stat-icon-wrap" style="background:#f0fdf4;">🏆</div><span class="stat-trend trend-green">All time</span></div>
+        <div class="stat-label">Auctions Won</div>
+        <div class="stat-value">{{ won_auctions }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-top"><div class="stat-icon-wrap" style="background:#fdf4ff;">💸</div><span class="stat-trend trend-purple">Lifetime</span></div>
+        <div class="stat-label">Total Amount Spent</div>
+        <div class="stat-value">₹{{ total_spent }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-top"><div class="stat-icon-wrap" style="background:#fff7ed;">❤️</div><span class="stat-trend trend-orange">Watching</span></div>
+        <div class="stat-label">Watchlist Items</div>
+        <div class="stat-value">{{ watchlist_count }}</div>
+    </div>
+</div>
+<!-- ─── WON AUCTIONS - PAY NOW ─── -->
+{% if won_unpaid %}
+<div class="panel-card" style="margin-bottom:26px;border:2px solid rgba(16,185,129,0.25);animation:fadeInUp 0.5s 0.35s both;">
+    <div class="panel-header" style="background:linear-gradient(135deg,rgba(16,185,129,0.06),rgba(16,185,129,0.02));border-bottom:1px solid rgba(16,185,129,0.15);padding:16px 22px;">
+        <div style="display:flex;align-items:center;gap:12px;">
+            <div class="stat-icon-wrap" style="background:rgba(16,185,129,0.12);width:38px;height:38px;font-size:18px;">🏆</div>
+            <div>
+                <div class="panel-title" style="color:var(--green);">Auctions Won — Payment Required</div>
+                <div style="font-size:12px;color:var(--text-mid);margin-top:2px;">Complete your payment to claim these items</div>
+            </div>
+        </div>
+        <span class="nav-badge purple" style="background:rgba(16,185,129,0.15);color:var(--green);font-size:12px;padding:4px 14px;border-radius:20px;">{{ won_unpaid|length }} pending</span>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Winning Bid</th>
+                <th>Seller</th>
+                <th>Ended</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for bid in won_unpaid %}
+            <tr>
+                <td>
+                    <div class="item-cell">
+                        <div class="item-thumb">
+                            {% if bid.auction.item.image %}
+                                <img src="{{ bid.auction.item.image.url }}" style="width:40px;height:40px;object-fit:cover;border-radius:9px;">
+                            {% else %}🏷️{% endif %}
+                        </div>
+                        <div>
+                            <div class="item-name">{{ bid.auction.item.name }}</div>
+                            <div class="item-cat">{{ bid.auction.item.category.name }}</div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    <div class="price-cell" style="color:var(--green);">₹{{ bid.amount }}</div>
+                    <div class="my-bid">Winning bid</div>
+                </td>
+                <td>
+                    <div class="item-name">{{ bid.auction.item.seller.user.First_name }} {{ bid.auction.item.seller.user.Last_name }}</div>
+                    <div class="item-cat">Seller</div>
+                </td>
+                <td class="time-cell">{{ bid.auction.end_time|date:"d M Y" }}</td>
+                <td>
+                    <a href="{% url 'make_payment' bid.auction.id %}" class="btn-bid" style="text-decoration:none;background:var(--green);box-shadow:0 3px 10px rgba(16,185,129,0.3);"
+                       onmouseover="this.style.background='#059669'"
+                       onmouseout="this.style.background='var(--green)'">
+                        💳 Pay Now
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+    <!-- Content Grid -->
+    <div class="content-grid">
+
+      <!-- Left: My Bids + Browse -->
+      <div style="display:flex; flex-direction:column; gap:22px;">
+
+        <!-- My Bids Panel -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <span class="panel-title">My Bids</span>
+            <a href="{% url 'manage_bids' %}" class="btn-ghost" style="font-size:12px; padding:6px 12px; text-decoration:none;">View All</a>
+          </div>
+
+          <!-- Tabs -->
+          <div class="tab-row">
+            <div class="tab active" onclick="switchTab(this,'active-bids')">Active Bids</div>
+            <div class="tab" onclick="switchTab(this,'past-bids')">Past Bids</div>
+          </div>
+
+          <!-- Active Bids -->
+          <div id="active-bids" class="tab-content active">
+            <table>
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Status</th>
+                  <th>Current Price</th>
+                  <th>My Bid</th>
+                  <th>Ends In</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+{% for bid in active_bids %}
+<tr onclick="window.location.href='{% url 'auction_detail' bid.auction.pk %}'">
+    <td>
+        <div class="item-cell">
+            <div class="item-thumb">
+                {% if bid.auction.item.image %}
+                    <img src="{{ bid.auction.item.image.url }}" style="width:40px;height:40px;object-fit:cover;border-radius:9px;">
+                {% else %}🏷️{% endif %}
+            </div>
+            <div>
+                <div class="item-name">{{ bid.auction.item.name }}</div>
+                <div class="item-cat">{{ bid.auction.item.category.name }}</div>
+            </div>
+        </div>
+    </td>
+    <td>
+        {% if bid.status == 'WINNING' %}
+            <span class="badge badge-winning"><span class="badge-dot"></span>Winning</span>
+        {% elif bid.status == 'OUTBID' %}
+            <span class="badge badge-outbid"><span class="badge-dot"></span>Outbid</span>
+        {% else %}
+            <span class="badge badge-soon"><span class="badge-dot"></span>{{ bid.status }}</span>
+        {% endif %}
+    </td>
+    <td><div class="price-cell">₹{{ bid.auction.current_price }}</div></td>
+    <td>
+        <div class="price-cell" style="color:var(--blue)">₹{{ bid.amount }}</div>
+        <div class="my-bid">Your bid</div>
+    </td>
+    <td class="time-cell">
+        <span class="countdown" data-end="{{ bid.auction.end_time.isoformat }}">--:--:--</span>
+    </td>
+    <td>
+        <a href="{% url 'auction_detail' bid.auction.pk %}" class="btn-bid">Bid Now</a>
+    </td>
+</tr>
+{% empty %}
+<tr><td colspan="6" style="text-align:center;padding:30px;color:var(--text-light);">No active bids yet.</td></tr>
+{% endfor %}
+</tbody>
+            </table>
+          </div>
+
+          <!-- Past Bids -->
+          <div id="past-bids" class="tab-content">
+            <table>
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Result</th>
+                  <th>Final Price</th>
+                  <th>My Bid</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody>
+{% for bid in past_bids %}
+<tr>
+    <td>
+        <div class="item-cell">
+            <div class="item-thumb">
+                {% if bid.auction.item.image %}
+                    <img src="{{ bid.auction.item.image.url }}" style="width:40px;height:40px;object-fit:cover;border-radius:9px;">
+                {% else %}🏷️{% endif %}
+            </div>
+            <div>
+                <div class="item-name">{{ bid.auction.item.name }}</div>
+                <div class="item-cat">{{ bid.auction.item.category.name }}</div>
+            </div>
+        </div>
+    </td>
+    <td>
+        {% if bid.status == 'WINNING' %}
+            <span class="badge-pill pill-won">Won</span>
+        {% else %}
+            <span class="badge-pill pill-outbid">Lost</span>
+        {% endif %}
+    </td>
+    <td class="price-cell">₹{{ bid.auction.current_price }}</td>
+    <td class="price-cell" style="color:{% if bid.status == 'WINNING' %}var(--green){% else %}var(--red){% endif %}">₹{{ bid.amount }}</td>
+    <td class="time-cell">{{ bid.bid_time|date:"d M Y" }}</td>
+</tr>
+{% empty %}
+<tr><td colspan="5" style="text-align:center;padding:30px;color:var(--text-light);">No past bids yet.</td></tr>
+{% endfor %}
+</tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Browse Auctions Panel -->
+        <!-- Browse Auctions Panel -->
+<div class="panel-card">
+  <div class="panel-header">
+    <span class="panel-title">Browse Live Auctions</span>
+    <a href="{% url 'auction_list' %}" class="btn-ghost" style="font-size:12px; padding:6px 12px; text-decoration:none;">View All</a>
+  </div>
+  <div class="browse-grid">
+    {% for auction in live_auctions %}
+    <a href="{% url 'auction_detail' auction.pk %}" class="browse-card" style="text-decoration:none;">
+      <div class="browse-img">
+        {% if auction.item.image %}
+          <img src="{{ auction.item.image.url }}" style="width:100%;height:100%;object-fit:cover;">
+        {% else %}
+          🏷️
+        {% endif %}
+      </div>
+      <div class="browse-body">
+        <div class="browse-name">{{ auction.item.name }}</div>
+        <div class="browse-price">₹{{ auction.current_price }}</div>
+        <div class="browse-meta">
+          <span class="browse-bids">{{ auction.bid_count }} bids</span>
+          <span class="browse-time">
+            <span class="countdown" data-end="{{ auction.end_time.isoformat }}">--:--</span>
+          </span>
+        </div>
+      </div>
+    </a>
+    {% empty %}
+    <div style="grid-column:1/-1; text-align:center; padding:30px; color:var(--text-light);">No live auctions at the moment.</div>
+    {% endfor %}
+  </div>
+</div>
+
+      </div>
+
+      <!-- Right Side Panel -->
+      <div class="side-panel">
+
+        <!-- Watchlist -->
+        <div class="mini-panel">
+          <div class="mini-header">
+            <span class="mini-title">Watchlist</span>
+            <a href="{% url 'manage_watchlist' %}" class="mini-link">Manage →</a>
+          </div>
+          {% for item in watchlist %}
+<div class="watch-item">
+    <div class="watch-thumb">
+        {% if item.auction.item.image %}
+            <img src="{{ item.auction.item.image.url }}" style="width:36px;height:36px;object-fit:cover;border-radius:8px;">
+        {% else %}🏷️{% endif %}
+    </div>
+    <div class="watch-info">
+        <div class="watch-name">{{ item.auction.item.name }}</div>
+        <div class="watch-price">Current: ₹{{ item.auction.current_price }}</div>
+    </div>
+    <div class="watch-time">
+        <span class="countdown" data-end="{{ item.auction.end_time.isoformat }}">--:--</span>
+    </div>
+</div>
+{% empty %}
+<div style="padding:20px;text-align:center;color:var(--text-light);font-size:13px;">No items in watchlist.</div>
+{% endfor %}
+        </div>
+
+
+         <!-- Recent Activity -->
+<div class="mini-panel">
+  <div class="mini-header">
+    <span class="mini-title">Recent Activity</span>
+  </div>
+  {% for notif in recent_notifications %}
+  <div class="activity-item">
+      <div class="activity-dot 
+          {% if notif.notification_type == 'BID_PLACED' %}dot-blue
+          {% elif notif.notification_type == 'OUTBID' %}dot-red
+          {% elif notif.notification_type == 'AUCTION_ENDED' %}dot-green
+          {% else %}dot-orange{% endif %}">
+      </div>
+      <div class="activity-text">
+          <div class="title">{{ notif.message|truncatechars:50 }}</div>
+          <div class="subtitle">{{ notif.created_at|date:"d M Y, g:i A" }}</div>
+      </div>
+      <div class="activity-time">{{ notif.created_at|timesince }} ago</div>
+  </div>
+  {% empty %}
+  <div style="padding:20px;text-align:center;color:var(--text-light);font-size:13px;">No recent activity.</div>
+  {% endfor %}
+</div>
+
+ 
+
+
+        <!-- Purchase History Summary -->
+       <div class="mini-panel">
+  <div class="mini-header">
+    <span class="mini-title">Purchase History</span>
+    <a href="{% url 'purchase_history' %}" class="mini-link">All →</a>
+  </div>
+  <div style="padding: 14px 18px;">
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      {% for payment in recent_payments %}
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-size:12.5px; color:var(--text-mid);">{{ payment.auction.item.name|truncatechars:20 }}</span>
+        <span style="font-size:13px; font-weight:700; color:var(--text-dark);">₹{{ payment.amount }}</span>
+      </div>
+      {% empty %}
+      <div style="text-align:center; color:var(--text-light); font-size:13px;">No purchases yet.</div>
+      {% endfor %}
+      <div style="height:1px; background:var(--border);"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-size:12px; font-weight:600; color:var(--text-mid);">Total Spent</span>
+        <span style="font-size:15px; font-weight:800; color:var(--text-mid);">₹{{ total_spent }}</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  (function(){if(localStorage.getItem('auctora_dark')==='1'){document.body.classList.add('dark');}})();
+  // Active nav
+  function setActive(el) {
+    document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  // Tab switching
+  function switchTab(tabEl, contentId) {
+    // Update tab styles
+    tabEl.closest('.tab-row').querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tabEl.classList.add('active');
+    // Show correct content
+    const panel = tabEl.closest('.panel-card');
+    panel.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    panel.querySelector('#' + contentId).classList.add('active');
+    // Re-animate rows
+    panel.querySelectorAll('#' + contentId + ' tbody tr').forEach((tr, i) => {
+      tr.style.opacity = '0';
+      tr.style.animation = 'none';
+      setTimeout(() => {
+        tr.style.animation = '';
+        tr.style.animationDelay = (0.05 + i * 0.07) + 's';
+        tr.style.animationFillMode = 'forwards';
+      }, 10);
+    });
+  }
+
+  function updateCountdowns() {
+    document.querySelectorAll('.countdown').forEach(el => {
+        const end = new Date(el.dataset.end);
+        const now = new Date();
+        const diff = end - now;
+        if (diff <= 0) { el.textContent = 'Ended'; el.style.color = '#ef4444'; return; }
+        const days = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        if (days > 0) { el.textContent = `${days}d ${h}h`; }
+        else if (h > 0) { el.textContent = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`; }
+        else { el.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`; el.style.color = '#ef4444'; }
+    });
+}
+setInterval(updateCountdowns, 1000);
+updateCountdowns();
+
+  // Count-up animation
+  function animateCount(el) {
+    const target = parseFloat(el.dataset.count);
+    const prefix = el.dataset.prefix || '';
+    const isMoney = el.dataset.format === 'money';
+    const duration = 1600;
+    const start = performance.now();
+    function update(now) {
+      const p = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = eased * target;
+      el.textContent = isMoney
+        ? prefix + val.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+        : Math.floor(val).toLocaleString();
+      if (p < 1) requestAnimationFrame(update);
+      else el.textContent = isMoney
+        ? prefix + target.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+        : Math.floor(target).toLocaleString();
+    }
+    requestAnimationFrame(update);
+  }
+
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.querySelectorAll('[data-count]').forEach(animateCount);
+    }, 350);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+{% load static %}
+<!DOCTYPE html>
+<html class="" lang="en">
+<head>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="icon" type="image/png" href="{% static 'images/auctora-favicon-32.png' %}"/>
+    <title>Auctora — Sign Up</title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "primary": "#2d1655",
+          "accent": "#2d1655",
+          "background-light": "#f8fafc",
+          "background-dark": "#0f172a",
+        },
+        fontFamily: { "display": ["Inter"] },
+        borderRadius: { "DEFAULT": "0.75rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
+      },
+    },
+  }
+</script>
+<style>
+body.dark input[type="password"]::-ms-reveal,
+body.dark input[type="password"]::-ms-clear {
+    filter: invert(1);
+}
+body.dark input[type="password"]::-webkit-credentials-auto-fill-button {
+    filter: invert(1);
+}
+
+
+body.dark .text-primary { color: #c4b5fd !important; }
+
+body.dark a.rounded-full.border {
+    background: #ffffff !important;
+    color: #1a1035 !important;
+    border-color: #ffffff !important;
+}
+body.dark a.rounded-full.border:hover {
+    background: #2d1655 !important;
+    color: #ffffff !important;
+}
+
+  body.dark input[type="password"],
+body.dark input[type="text"] {
+    background: #130c28 !important;
+    color: #f1f0f5 !important;
+    border-color: #2d1e50 !important;
+}
+body.dark input::placeholder { color: #6b5f85 !important; }
+
+/* Password eye icon */
+body.dark .toggle-pw-btn,
+body.dark [onclick*="togglePw"] { color: #f1f0f5 !important; }
+
+/* "Already have an account?" and "Log in" text */
+body.dark .text-slate-500 { color: #f1f0f5 !important; }
+body.dark a.text-primary { color: #c4b5fd !important; }
+
+/* Security divider text */
+body.dark .text-slate-400 { color: #a89dc4 !important; }
+body.dark .bg-white.px-3 { background: #1c1640 !important; color: #a89dc4 !important; }
+  body.dark { background: #13102b !important; color: #f1f0f5 !important; }
+body.dark .bg-white { background: #1c1640 !important; }
+body.dark .bg-slate-50 { background: #13102b !important; }
+body.dark .text-slate-900 { color: #f1f0f5 !important; }
+body.dark .text-slate-700 { color: #a89dc4 !important; }
+body.dark .text-slate-600 { color: #a89dc4 !important; }
+body.dark .text-slate-500 { color: #6b5f85 !important; }
+body.dark .border-slate-100,
+body.dark .border-slate-200 { border-color: #2d1e50 !important; }
+body.dark input, body.dark select {
+    background: #130c28 !important;
+    color: #f1f0f5 !important;
+    border-color: #2d1e50 !important;
+}
+body.dark .bg-slate-100 { background: #1c1640 !important; color: #a89dc4 !important; }
+body.dark label { color: #a89dc4 !important; }
+  
+  .glass-panel {
+    background: rgba(30, 31, 46, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .btn-animate {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .btn-animate:hover { transform: scale(1.05); filter: brightness(1.1); }
+  .btn-animate:active { transform: scale(0.95); }
+  input:focus, select:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(45, 22, 85, 0.2);
+  }
+
+  /* ── input-style: applied to all {{ form.field }} rendered inputs ── */
+  .input-style {
+    width: 100%;
+    border-radius: 0.5rem;
+    border: 1px solid #e2e8f0;
+    background-color: #f8fafc;
+    padding: 0.625rem 1rem;
+    font-size: 0.875rem;
+    color: #0f172a;
+    transition: all 0.2s;
+  }
+  .input-style:focus {
+    outline: none;
+    border-color: #2d1655;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 2px rgba(45, 22, 85, 0.15);
+  }
+  .input-style::placeholder {
+    color: #94a3b8;
+  }
+
+  body.dark footer a:hover {
+    color: #ffffff !important;
+}
+</style>
+</head>
+<body class="bg-slate-50 font-display text-slate-900 antialiased overflow-x-hidden">
+<script>(function(){if(localStorage.getItem('auctora_dark')==='1'){document.body.classList.add('dark');}})();</script>
+<div class="flex min-h-screen w-full flex-col lg:flex-row">
+
+  <!-- ─── Left Side: Brand Messaging & Image ─── -->
+  <div class="relative hidden lg:flex lg:w-1/2 flex-col justify-between p-12 overflow-hidden bg-[#2d1655]">
+    <div class="absolute inset-0 z-0 opacity-40 mix-blend-overlay bg-cover bg-center"
+         style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuARA-W7k1CoTrXtlvW3-NHJp_KT4KgYhd8bOZmgjUuEtQIu5CELcKS6RJy2swaJkV6-plFXxAYoTNk7SB_LKcjWTV_F0On_R7_E4bNNxXSZtRezU1tWHEn1bLwH8QYVXCSacRXB22bErDPDbCgjm6O_YrIn8TSk_Ka5SLm5TVHNAVbuyakrshKhm7mp4CHpl0dJiNf6bFvMgaOsgSKwJgBhUbyYsU1n9bRGxh6jXeJvRB5wp1ZHe5XoSNdZp27F8Le1rpKj7yvXw-hG');"></div>
+    <div class="absolute inset-0 z-0 bg-gradient-to-br from-[#2d1655] via-[#2d1655]/80 to-[#1a0d33]"></div>
+
+    <!-- Top: Logo -->
+    <div class="relative z-10">
+      <div class="flex items-center gap-3 text-white mb-12">
+        <div class="size-8">
+          <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 42.4379C4 42.4379 14.0962 36.0744 24 41.1692C35.0664 46.8624 44 42.2078 44 42.2078L44 7.01134C44 7.01134 35.068 11.6577 24.0031 5.96913C14.0971 0.876274 4 7.27094 4 7.27094L4 42.4379Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <h2 class="text-2xl font-black tracking-tight">Auctora</h2>
+      </div>
+      <div class="max-w-md">
+        <h1 class="text-5xl font-black leading-tight mb-6 text-white">
+          Enter the Sphere of Exclusive Opportunities.
+        </h1>
+        <p class="text-xl text-slate-200/80 leading-relaxed font-light">
+          Experience the most transparent, secure, and fast digital auction environment ever created.
+        </p>
+      </div>
+    </div>
+
+    <!-- Bottom: Social proof -->
+    <div class="relative z-10">
+      <div class="flex gap-4 items-center">
+        <div class="flex -space-x-4">
+          <img alt="User" class="h-10 w-10 rounded-full border-2 border-primary ring-2 ring-primary/20"
+               src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6BH9htThSzy8kNT2eG8BitZi8AZs_vkqmoKSpRu3zwg3oj3foALS35LSsiZTbnnHszMbfsHOcaQKJrc-gZx4qpbGJyoufeQ38y4RAx5mRXKwRSXWz19Om6MVzHutNvmlpT8ahE44R5u4t1YJ2xzYXmWzK6OhWCFeU_chD_yM6R00v0m0AqkBhBtob6mj56W30OWjkdQwXFqR1NDElebESPYwD993aTaq6yZUR699ZwTw-XvxRZegKna1NfQbBA7IgP1SZB8pLZd6N"/>
+          <img alt="User" class="h-10 w-10 rounded-full border-2 border-primary ring-2 ring-primary/20"
+               src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFob7ybn2k0CcnaMqXiaRIPnlmSoOhhFck71bK3Ipe4OYY9KAk1rhj-TP0SDEoSjq_qUIgGoogfLvVWSSXO1sbE-oj7igE-7hk3rR4dBrC-A7HolV2LrKK2IIaOugKO_RepEvURcui1h4dZsG6jYsbsHJcqjMPxdCXTvKWdF2yA5pFITLd2TOQv3yFMqr5fUK-gHUIi9Dc1OONwkPJvSP_5df0eVVd00kIgGQVNKsNyZnfv7EFK2y6AIlHT6YnKtUTC5lwqdJSzZho"/>
+          <img alt="User" class="h-10 w-10 rounded-full border-2 border-primary ring-2 ring-primary/20"
+               src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-ccQ2xPkG93SpT5OJrbsA4bYND5pgw120GCzOxLzgnQzsiNzJBvEr6qSZ6AFrqx-WPn51H33TupNs36LpL1RViuHKUjD2g_OntPrGFmUHHilFC6GImhpfl5i7ZxQ_ayE2FAQjeegBo52OV-NeybhfBPoHzY1eRzipRO9zv3AsrKAiGmVK8I-r1t3VSzdXjJy5mMS14d7WoH-xB4eqSEJYixkqRlZg5TauGZgkKYOLXhpNV7gyEQQRTZ59Z2c9qIj8pcVqejKxNV3S"/>
+        </div>
+        <p class="text-sm text-slate-300">Join 10,000+ collectors already in the sphere.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Right Side: Signup Form ─── -->
+  <div class="relative flex w-full lg:w-1/2 flex-col items-center justify-center p-6 sm:p-12 lg:p-20 bg-white min-h-screen">
+    <!-- Home Button -->
+<div class="absolute top-6 right-6">
+  <a href="{% url 'home' %}"
+     class="flex items-center gap-2 bg-white hover:bg-primary hover:text-white text-slate-700 px-4 py-2 rounded-full font-semibold text-sm transition-all duration-300 shadow-sm hover:shadow-md border border-slate-200">
+
+    <span class="material-symbols-outlined text-lg">home</span>
+    Home
+  </a>
+</div>
+    <div class="w-full max-w-md space-y-6 bg-white p-8 rounded-2xl shadow-xl border border-slate-100">
+      
+
+      <!-- Mobile Logo -->
+      <div class="flex lg:hidden items-center justify-center gap-2 mb-2 text-primary">
+        <span class="material-symbols-outlined text-4xl">gavel</span>
+        <h2 class="text-2xl font-bold text-slate-900">Auctora</h2>
+      </div>
+
+      <!-- Heading -->
+      <div class="text-center lg:text-left">
+        <h3 class="text-3xl font-bold tracking-tight text-slate-900">Create Account</h3>
+        <p class="mt-2 text-slate-600">Join the movement and start bidding today.</p>
+      </div>
+
+      <!-- Form -->
+      <form method="post" action="#" class="space-y-4">
+        {% csrf_token %}
+
+        <!-- First & Last Name -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="space-y-1">
+            <label for="id_First_name" class="block text-sm font-semibold text-slate-700">First Name</label>
+            {{ form.First_name }}
+          </div>
+          <div class="space-y-1">
+            <label for="id_Last_name" class="block text-sm font-semibold text-slate-700">Last Name</label>
+            {{ form.Last_name }}
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="space-y-1">
+          <label for="id_Email" class="block text-sm font-semibold text-slate-700">Email Address</label>
+          {{ form.Email }}
+        </div>
+
+        <!-- Gender & Mobile -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="space-y-1">
+            <label for="id_Gender" class="block text-sm font-semibold text-slate-700">Gender</label>
+            {{ form.Gender }}
+          </div>
+          <div class="space-y-1">
+            <label for="id_Mobile_number" class="block text-sm font-semibold text-slate-700">Mobile Number</label>
+            {{ form.Mobile_number }}
+          </div>
+        </div>
+
+        <!-- Role -->
+        <div class="space-y-1">
+          <label for="id_Role" class="block text-sm font-semibold text-slate-700">Role</label>
+          {{ form.Role }}
+        </div>
+
+        <!-- Divider -->
+        <div class="relative my-2">
+          <div class="absolute inset-0 flex items-center">
+            <div class="w-full border-t border-slate-200"></div>
+          </div>
+          <div class="relative flex justify-center text-xs">
+            <span class="bg-white px-3 text-slate-400 uppercase tracking-widest font-medium">Security</span>
+          </div>
+        </div>
+
+        <!-- Create Password -->
+        <div class="space-y-1">
+          <label for="id_password1" class="block text-sm font-semibold text-slate-700">Create Password</label>
+          <div class="relative">
+            {{ form.password1 }}
+          </div>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="space-y-1">
+          <label for="id_password2" class="block text-sm font-semibold text-slate-700">Confirm Password</label>
+          <div class="relative">
+            {{ form.password2 }}
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit"
+          class="w-full bg-primary hover:bg-primary/90 text-white py-3.5 rounded-full font-bold text-lg shadow-xl shadow-primary/30 transition-all hover:scale-[1.02] active:scale-[0.98] mt-2">
+          Create My Account
+        </button>
+      </form>
+
+      <!-- Login Link -->
+      <div class="relative mt-2">
+        <div class="absolute inset-0 flex items-center">
+          <div class="w-full border-t border-slate-100"></div>
+        </div>
+        <div class="relative flex justify-center text-sm">
+          <span class="bg-white px-3 text-slate-500">Already have an account?</span>
+        </div>
+      </div>
+      <div class="flex justify-center">
+        <a href="{% url 'login' %}" class="text-primary font-semibold hover:text-[#3d1e73] transition-colors">
+          Log in
+        </a>
+      </div>
+
+    </div>
+
+    <footer class="mt-8 text-center text-xs text-slate-400">
+      © 2026 Auctora International. All rights reserved.
+      <div class="mt-2 space-x-4">
+        <a class="hover:text-accent" href="{% url 'Support' %}">Support</a>
+        <a class="hover:text-accent" href="{% url 'Security' %}">Security</a>
+        <a class="hover:text-accent" href="{% url 'Community' %}">Community</a>
+        <a class="hover:text-primary transition-colors" href="{% url 'privacypolicy' %}">Privacy Policy</a>
+        <a class="hover:text-primary transition-colors" href="{% url 'termsofservice' %}">Terms of Service</a>
+        <a class="hover:text-primary transition-colors" href="{% url 'HelpCenter' %}">Help Center</a>
+      </div>
+    </footer>
+  </div>
+
+</div>
+
+<script>
+  
+   
+
+  (function(){if(localStorage.getItem('auctora_dark')==='1'){document.body.classList.add('dark');}})();
+  function togglePw(id, btn) {
+    const input = document.getElementById(id);
+    if (input.type === 'password') {
+      input.type = 'text';
+      btn.textContent = 'Hide';
+    } else {
+      input.type = 'password';
+      btn.textContent = 'Show';
+    }
+  }
+</script>
+
+</body>
+</html>

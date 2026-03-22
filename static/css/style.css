@@ -1,0 +1,92 @@
+
+
+body.dark {
+    --main-bg: #0f0a1e;
+    --card-bg: #1a1035;
+    --topbar-bg: #150d2e;
+    --text-dark: #f1f0f5;
+    --text-mid: #a89dc4;
+    --text-light: #6b5f85;
+    --border: #2d1e50;
+    --sidebar-bg: #0d0820;
+    --sidebar-hover: rgba(255,255,255,0.06);
+}
+
+/* Body & Background */
+body.dark { background: var(--main-bg); color: var(--text-dark); }
+
+/* Topbar */
+body.dark .topbar { background: var(--topbar-bg); border-color: var(--border); }
+body.dark .topbar-brand { border-color: var(--border); }
+body.dark .brand-name { color: #c4b5fd; }
+body.dark .search-bar { background: #1a1035; border-color: var(--border); color: var(--text-mid); }
+body.dark .topbar-icon { background: #1a1035; border-color: var(--border); color: var(--text-mid); }
+body.dark .topbar-icon:hover { background: var(--border); }
+
+/* Sidebar */
+body.dark .sidebar { background: var(--sidebar-bg); }
+body.dark .nav-item.active { background: #2d1655; color: #c4b5fd; }
+body.dark .sidebar-profile-card { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.07); }
+body.dark .settings-icon-btn { background: rgba(255,255,255,0.04); }
+
+/* Cards & Panels */
+body.dark .panel-card,
+body.dark .stat-mini-card,
+body.dark .stat-card,
+body.dark .card { background: var(--card-bg); border-color: var(--border); }
+
+/* Table */
+body.dark thead th { background: #130c28; color: var(--text-light); border-color: var(--border); }
+body.dark tbody tr { border-color: var(--border); }
+body.dark tbody tr:hover { background: #1f1445; }
+body.dark tbody td { color: var(--text-dark); }
+
+/* Filter bar */
+body.dark .filter-bar { border-color: var(--border); }
+body.dark .panel-header { border-color: var(--border); }
+
+/* Forms */
+body.dark .form-select,
+body.dark .form-input,
+body.dark .form-textarea {
+    background: #130c28;
+    border-color: var(--border);
+    color: var(--text-dark);
+}
+body.dark .search-input-wrap {
+    background: #130c28;
+    border-color: var(--border);
+}
+body.dark .search-input-wrap input { color: var(--text-dark); }
+
+/* Pills */
+body.dark .pill-gray { background: rgba(255,255,255,0.08); color: var(--text-mid); }
+
+/* Page header text */
+body.dark .page-header h1 { color: var(--text-dark); }
+body.dark .page-header p { color: var(--text-mid); }
+
+/* Stat cards */
+body.dark .stat-mini-val { color: #c4b5fd; }
+body.dark .stat-mini-lbl { color: var(--text-light); }
+
+/* Empty state */
+body.dark .empty-icon { background: #2d1655; }
+body.dark .empty-title { color: var(--text-dark); }
+body.dark .empty-desc { color: var(--text-mid); }
+
+/* Dividers */
+body.dark .sidebar-divider { background: rgba(255,255,255,0.06); }
+
+/* Home page / luxury sections */
+body.dark .hero-section,
+body.dark .section-dark { background: #080514 !important; }
+body.dark .luxury-card,
+body.dark .auction-card { background: #1a1035 !important; border-color: #2d1e50 !important; }
+body.dark .auction-card:hover { background: #1f1445 !important; }
+
+/* Scrollbar */
+body.dark ::-webkit-scrollbar { width: 6px; }
+body.dark ::-webkit-scrollbar-track { background: #0f0a1e; }
+body.dark ::-webkit-scrollbar-thumb { background: #2d1655; border-radius: 10px; }
+body.dark ::-webkit-scrollbar-thumb:hover { background: #4c1d95; }

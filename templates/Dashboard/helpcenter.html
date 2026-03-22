@@ -1,0 +1,430 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en"><head>
+  <link rel="icon" type="image/png" href="{% static 'images/auctora-favicon-32.png' %}"/>
+  <title>Auctora | Help Center</title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Auctora Help Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "primary": "#2d1655",
+          "background-light": "#f8f7fb",
+        },
+        fontFamily: { "display": ["Inter", "sans-serif"] },
+        borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+      },
+    },
+  }
+</script>
+<style>
+  /* ─── DARK MODE ─── */
+
+
+/* Purple/violet text → white in dark mode */
+body.dark .text-primary { color: #ffffff !important; }
+body.dark a.text-primary { color: #ffffff !important; }
+body.dark span.text-primary { color: #ffffff !important; }
+body.dark li.text-primary { color: #ffffff !important; }
+
+/* Category card list items */
+body.dark ul.text-primary li { color: #ffffff !important; }
+body.dark .text-sm.text-primary { color: #ffffff !important; }
+body.dark .text-xs.text-primary { color: #ffffff !important; }
+
+/* FAQ Q. marker */
+body.dark h5 span.text-primary { color: #ffffff !important; }
+
+/* "View all categories" link */
+body.dark a.text-primary.font-semibold { color: #ffffff !important; }
+
+/* Article category labels (Security, Auction Guide, Logistics) */
+body.dark span.text-primary.font-bold { color: #c4b5fd !important; }
+
+/* "Visit the forum" link */
+body.dark a.text-primary.font-bold { color: #ffffff !important; }
+
+/* Header brand "Help" text */
+body.dark .text-primary\/50 { color: rgba(255,255,255,0.5) !important; }
+
+/* Knowledge Base underline bar */
+body.dark .h-1.bg-primary,
+body.dark .h-0\.5.bg-primary { background: #7c3aed !important; }
+
+body.dark footer { background: #1a1438 !important; }
+body.dark section.bg-primary { background: linear-gradient(135deg, #2d1655 0%, #3b1d72 50%, #2d1655 100%) !important; }
+body.dark { background: #13102b !important; color: #f1f0f5 !important; }
+
+/* Header */
+body.dark header { background: rgba(26,20,56,0.95) !important; border-color: #2d1e50 !important; }
+body.dark header h2 { color: #c4b5fd !important; }
+body.dark header nav a { color: #a89dc4 !important; }
+body.dark header nav a:hover { color: #c4b5fd !important; }
+body.dark .bg-slate-100.rounded-xl { background: #1a1438 !important; border-color: #2d1e50 !important; }
+body.dark .bg-slate-100.rounded-xl input { background: transparent !important; color: #f1f0f5 !important; }
+
+/* Auth buttons */
+body.dark header a[href*="signup"],
+body.dark header a[href*="login"],
+body.dark header a[href*="home"] {
+  background: #2d1655 !important; color: #fff !important; border-color: #2d1655 !important;
+}
+
+/* Text colors */
+body.dark h1 { color: #ffffff !important; }
+body.dark h2 { color: #ffffff !important; }
+body.dark h3 { color: #ffffff !important; }
+body.dark h4 { color: #ffffff !important; }
+body.dark h5 { color: #ffffff !important; }
+body.dark .text-slate-900 { color: #ffffff !important; }
+body.dark .text-slate-500 { color: #a89dc4 !important; }
+body.dark .text-slate-600 { color: #a89dc4 !important; }
+body.dark .text-slate-300 { color: #6b5f85 !important; }
+
+
+
+/* Cards — category grid */
+body.dark .bg-white { background: #1c1640 !important; }
+body.dark .border-slate-200 { border-color: #2d1e50 !important; }
+body.dark .border-slate-100 { border-color: #2d1e50 !important; }
+body.dark .bg-background-light { background: #160f30 !important; }
+
+/* Category card icon bg */
+body.dark .bg-primary\/10 { background: rgba(124,58,237,0.15) !important; }
+body.dark .border-primary\/20 { border-color: rgba(124,58,237,0.25) !important; }
+
+/* Featured articles section bg */
+body.dark .bg-white.py-16 { background: #1a1438 !important; }
+
+/* Sidebar community card */
+body.dark .border-primary\/20.bg-white { background: #1c1640 !important; border-color: rgba(124,58,237,0.3) !important; }
+
+/* FAQ section */
+body.dark .bg-white.hover-lift { background: #1c1640 !important; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+body.dark ::-webkit-scrollbar-track { background: #13102b; }
+body.dark ::-webkit-scrollbar-thumb { background: #2d1655; border-radius: 3px; }
+
+/* Footer protection */
+body.dark footer h2,
+body.dark footer h3,
+body.dark footer h4,
+body.dark footer p,
+body.dark footer span { color: inherit !important; }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+  .hover-lift { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  .hover-lift:hover { transform: translateY(-4px); box-shadow: 0 16px 32px -8px rgba(45,22,85,0.15); }
+</style>
+</head>
+
+<body class="bg-background-light font-display text-slate-900">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+
+  <!-- ══ HEADER — white ══ -->
+  <header class="flex items-center justify-between whitespace-nowrap border-b border-slate-200 bg-white px-6 md:px-20 py-4 sticky top-0 z-50 shadow-sm">
+    <div class="flex items-center gap-8">
+      <div class="flex items-center gap-3">
+         <div class="brand-icon" style="background: transparent; border: none; box-shadow: none;">
+          <img src="{% static 'images/auctora_logo1.png' %}" alt="Auctora" style="width:32px; height:32px;"/>
+        </div>
+        <h2 class="text-primary text-xl font-bold leading-tight tracking-tight">Auctora <span class="text-primary/50 font-medium">Help</span></h2>
+      </div>
+      <nav class="hidden lg:flex items-center gap-8">
+        <a class="text-slate-600 hover:text-primary transition-colors text-sm font-medium" href="#">Bidding</a>
+        <a class="text-slate-600 hover:text-primary transition-colors text-sm font-medium" href="#">Selling</a>
+        <a class="text-slate-600 hover:text-primary transition-colors text-sm font-medium" href="#">Account</a>
+        <a class="text-slate-600 hover:text-primary transition-colors text-sm font-medium" href="#">Payments</a>
+      </nav>
+    </div>
+    <div class="flex items-center gap-4">
+      <div class="hidden sm:flex items-center bg-slate-100 rounded-xl px-3 py-2 border border-slate-200 gap-2">
+        <span class="material-symbols-outlined text-primary/60 text-lg">search</span>
+        <input class="bg-transparent border-none focus:ring-0 text-sm text-slate-800 placeholder:text-slate-400 w-40" placeholder="Quick Search"/>
+      </div>
+    <div class="flex items-center gap-3">
+      <a href="{% url 'signup' %}" style="display:inline-flex;align-items:center;background:#2d1655;color:#fff;padding:10px 22px;border-radius:50px;font-size:13.5px;font-weight:600;border:none;text-decoration:none;transition:all 0.25s;box-shadow:0 4px 16px rgba(45,22,85,0.28);" onmouseover="this.style.background='#3d2070'" onmouseout="this.style.background='#2d1655'">Sign Up</a>
+<a href="{% url 'login' %}" style="display:inline-flex;align-items:center;background:#2d1655;color:#fff;padding:10px 22px;border-radius:50px;font-size:13.5px;font-weight:600;border:none;text-decoration:none;transition:all 0.25s;box-shadow:0 4px 16px rgba(45,22,85,0.28);" onmouseover="this.style.background='#3d2070'" onmouseout="this.style.background='#2d1655'">Login</a>
+<a href="{% url 'home' %}" style="display:inline-flex;align-items:center;background:#2d1655;color:#fff;padding:10px 22px;border-radius:50px;font-size:13.5px;font-weight:600;border:none;text-decoration:none;transition:all 0.25s;box-shadow:0 4px 16px rgba(45,22,85,0.28);" onmouseover="this.style.background='#3d2070'" onmouseout="this.style.background='#2d1655'">Home</a>
+      <div class="size-10 rounded-full bg-primary/10 border-2 border-accent-gold/30 flex items-center justify-center">
+        <span class="material-symbols-outlined text-primary">person</span>
+      </div> 
+
+      <div class="size-10 rounded-full bg-primary/10 border-2 border-primary/20 overflow-hidden bg-cover bg-center"
+           style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAB8OTQPprsfW3VBaMMvFNhC6UZYLm1GMLckh9F_wsahBLE67DaEs6FywNd7z7kKNB3YBfNONLu8KRQ_RrBhThtFTELfNYzPiB5gRQWcn2i_RHkJ7G3OAfAdAJgm5f4xniSRDXHvUvuEXrOyydN0WfO-cz-hSDPc584H3LQBT1MY4KEDoZP9kBF1wLuf-urXHmQ1On4A3yL4fDbwaYlB29SM23daMR1SQRR5ueftoReuotYwwwE6Uhl04tPHIFGd0FqklWdnzdxYnbv");'>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- ══ HERO — purple ══ -->
+    <section class="bg-primary py-16 px-6 md:px-20 border-b border-white/10">
+      <div class="max-w-4xl mx-auto text-center space-y-6">
+        <!-- subtle dot grid overlay -->
+        <div class="absolute inset-0 pointer-events-none opacity-10"
+             style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 36px 36px;"></div>
+        <h1 class="text-white text-4xl md:text-5xl font-bold tracking-tight relative z-10">How can we assist your journey?</h1>
+        <p class="text-white/70 text-lg relative z-10">Explore our comprehensive guides for luxury bidding and high-end curation.</p>
+        <div class="mt-6 relative z-10">
+          <div class="flex w-full h-14 rounded-xl overflow-hidden border border-white/20 bg-white/10 backdrop-blur shadow-2xl shadow-black/30 max-w-2xl mx-auto">
+            <div class="flex items-center justify-center pl-5 text-white/60">
+              <span class="material-symbols-outlined text-2xl">search</span>
+            </div>
+            <input class="flex-1 bg-transparent border-none focus:ring-0 text-white placeholder:text-white/40 px-4 text-base font-light" placeholder="Search for articles, guides, and FAQs..."/>
+            <button class="bg-white text-primary px-8 font-bold text-sm uppercase tracking-widest hover:bg-slate-100 transition-colors">Search</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap justify-center gap-4 text-sm text-white/50 relative z-10">
+          <span>Popular:</span>
+          <a class="underline hover:text-white transition-colors" href="#">Withdrawal limits</a>
+          <a class="underline hover:text-white transition-colors" href="#">Identity verification</a>
+          <a class="underline hover:text-white transition-colors" href="#">Buyer protection</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ CATEGORY GRID ══ -->
+    <section class="px-6 md:px-20 py-16 max-w-[1200px] mx-auto">
+      <div class="flex items-end justify-between mb-10">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Knowledge Base</h2>
+          <div class="h-1 w-16 bg-primary mt-2 rounded-full"></div>
+        </div>
+        <a class="text-primary font-semibold text-sm hover:underline" href="#">View all categories</a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Bidding -->
+        <div class="hover-lift group flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-6 cursor-pointer transition-all hover:border-primary/40">
+          <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+            <span class="material-symbols-outlined text-3xl">gavel</span>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold mb-1 text-slate-900">Bidding &amp; Auctions</h3>
+            <p class="text-slate-500 text-sm leading-relaxed">Master the art of high-stakes bidding and auction timing.</p>
+          </div>
+          <ul class="mt-2 space-y-2 text-sm text-primary font-medium">
+            <li class="flex items-center gap-2 hover:translate-x-1 transition-transform"><span class="material-symbols-outlined text-xs">arrow_forward</span> Proxy bidding explained</li>
+            <li class="flex items-center gap-2 hover:translate-x-1 transition-transform"><span class="material-symbols-outlined text-xs">arrow_forward</span> Reserve prices</li>
+          </ul>
+        </div>
+
+        <!-- Selling -->
+        <div class="hover-lift group flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-6 cursor-pointer transition-all hover:border-primary/40">
+          <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+            <span class="material-symbols-outlined text-3xl">storefront</span>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold mb-1 text-slate-900">Selling Items</h3>
+            <p class="text-slate-500 text-sm leading-relaxed">Premium guidelines for listing your authenticated luxury assets.</p>
+          </div>
+          <ul class="mt-2 space-y-2 text-sm text-primary font-medium">
+            <li class="flex items-center gap-2 hover:translate-x-1 transition-transform"><span class="material-symbols-outlined text-xs">arrow_forward</span> Listing fees &amp; tiers</li>
+            <li class="flex items-center gap-2 hover:translate-x-1 transition-transform"><span class="material-symbols-outlined text-xs">arrow_forward</span> Shipping requirements</li>
+          </ul>
+        </div>
+
+        <!-- Account -->
+        <div class="hover-lift group flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-6 cursor-pointer transition-all hover:border-primary/40">
+          <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+            <span class="material-symbols-outlined text-3xl">account_circle</span>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold mb-1 text-slate-900">My Account</h3>
+            <p class="text-slate-500 text-sm leading-relaxed">Secure your profile and manage your verification status.</p>
+          </div>
+          <ul class="mt-2 space-y-2 text-sm text-primary font-medium">
+            <li class="flex items-center gap-2 hover:translate-x-1 transition-transform"><span class="material-symbols-outlined text-xs">arrow_forward</span> 2FA Security</li>
+            <li class="flex items-center gap-2 hover:translate-x-1 transition-transform"><span class="material-symbols-outlined text-xs">arrow_forward</span> KYC Verification</li>
+          </ul>
+        </div>
+
+        <!-- Payments -->
+        <div class="hover-lift group flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-6 cursor-pointer transition-all hover:border-primary/40">
+          <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+            <span class="material-symbols-outlined text-3xl">payments</span>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold mb-1 text-slate-900">Payments &amp; Fees</h3>
+            <p class="text-slate-500 text-sm leading-relaxed">Invoices, global payouts, and multi-currency methods.</p>
+          </div>
+          <ul class="mt-2 space-y-2 text-sm text-primary font-medium">
+            <li class="flex items-center gap-2 hover:translate-x-1 transition-transform"><span class="material-symbols-outlined text-xs">arrow_forward</span> Escrow protection</li>
+            <li class="flex items-center gap-2 hover:translate-x-1 transition-transform"><span class="material-symbols-outlined text-xs">arrow_forward</span> Tax documentation</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══ FEATURED ARTICLES + SIDEBAR ══ -->
+    <section class="bg-white py-16 px-6 md:px-20 border-t border-slate-100">
+      <div class="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-3 gap-12">
+
+        <!-- Articles -->
+        <div class="lg:col-span-2 space-y-8">
+          <h2 class="text-2xl font-bold flex items-center gap-2 text-slate-900">
+            <span class="material-symbols-outlined text-primary">article</span>
+            Featured Articles
+          </h2>
+          <div class="space-y-4">
+            <a class="block group p-6 rounded-xl bg-background-light border border-slate-100 hover:border-primary/30 transition-all" href="#">
+              <div class="flex justify-between items-start">
+                <div>
+                  <span class="text-xs uppercase tracking-widest text-primary font-bold mb-1 block">Security</span>
+                  <h4 class="text-lg font-semibold group-hover:text-primary transition-colors text-slate-900">How we authenticate $1M+ luxury assets</h4>
+                  <p class="text-slate-500 mt-2 text-sm line-clamp-2">Learn about our proprietary 12-step verification process involving world-leading experts in horology and fine arts.</p>
+                </div>
+                <span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors flex-shrink-0 ml-4">open_in_new</span>
+              </div>
+            </a>
+            <a class="block group p-6 rounded-xl bg-background-light border border-slate-100 hover:border-primary/30 transition-all" href="#">
+              <div class="flex justify-between items-start">
+                <div>
+                  <span class="text-xs uppercase tracking-widest text-primary font-bold mb-1 block">Auction Guide</span>
+                  <h4 class="text-lg font-semibold group-hover:text-primary transition-colors text-slate-900">Winning at the last second: Snipe Bidding vs. Auto Bidding</h4>
+                  <p class="text-slate-500 mt-2 text-sm line-clamp-2">A technical deep dive into how Auctora handles high-concurrency bidding events.</p>
+                </div>
+                <span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors flex-shrink-0 ml-4">open_in_new</span>
+              </div>
+            </a>
+            <a class="block group p-6 rounded-xl bg-background-light border border-slate-100 hover:border-primary/30 transition-all" href="#">
+              <div class="flex justify-between items-start">
+                <div>
+                  <span class="text-xs uppercase tracking-widest text-primary font-bold mb-1 block">Logistics</span>
+                  <h4 class="text-lg font-semibold group-hover:text-primary transition-colors text-slate-900">Insured White-Glove delivery for international buyers</h4>
+                  <p class="text-slate-500 mt-2 text-sm line-clamp-2">What to expect when your auction win arrives. Tracking, insurance, and customs handling.</p>
+                </div>
+                <span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors flex-shrink-0 ml-4">open_in_new</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="space-y-6">
+          <!-- Contact card — purple -->
+          <div class="p-8 rounded-2xl bg-primary text-white relative overflow-hidden">
+            <div class="absolute -right-8 -top-8 opacity-10">
+              <span class="material-symbols-outlined text-[130px]">support_agent</span>
+            </div>
+            <div class="relative z-10">
+              <h3 class="text-xl font-bold mb-3">Still need help?</h3>
+              <p class="text-white/70 text-sm mb-6 leading-relaxed">Our Concierge Support team is available 24/7 for Black Card members and during business hours for all users.</p>
+              <button class="w-full bg-white text-primary py-3 rounded-lg font-bold text-sm transition-all hover:bg-slate-100 flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined text-lg">chat</span> Contact Support
+              </button>
+            </div>
+          </div>
+
+          <!-- Community forum card — white with purple border -->
+          <div class="p-6 rounded-2xl border-2 border-primary/20 bg-white">
+            <h4 class="font-bold text-lg mb-3 text-slate-900">Community Forum</h4>
+            <p class="text-sm text-slate-500 mb-5">Join 50,000+ collectors discussing trends and authenticity.</p>
+            <a class="text-primary text-sm font-bold flex items-center gap-2 hover:gap-3 transition-all" href="#">
+              Visit the forum <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══ FAQ ══ -->
+    <section class="py-20 px-6 md:px-20 max-w-[1200px] mx-auto">
+      <h2 class="text-2xl font-bold text-center mb-2 text-slate-900">Frequently Asked Questions</h2>
+      <div class="h-1 w-12 bg-primary rounded-full mx-auto mb-12"></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <div class="p-6 rounded-xl border border-slate-200 bg-white hover-lift">
+          <h5 class="font-bold text-base mb-2 flex items-center gap-2 text-slate-900">
+            <span class="text-primary font-bold text-lg">Q.</span> How are items authenticated?
+          </h5>
+          <p class="text-slate-500 text-sm leading-relaxed">All items are physically inspected at our secure regional hubs by a panel of verified experts before the auction goes live.</p>
+        </div>
+
+        <div class="p-6 rounded-xl border border-slate-200 bg-white hover-lift">
+          <h5 class="font-bold text-base mb-2 flex items-center gap-2 text-slate-900">
+            <span class="text-primary font-bold text-lg">Q.</span> What are the buyer's fees?
+          </h5>
+          <p class="text-slate-500 text-sm leading-relaxed">Our standard buyer's premium is 12% for items under $100k, and 8% for items above $100k.</p>
+        </div>
+
+        <div class="p-6 rounded-xl border border-slate-200 bg-white hover-lift">
+          <h5 class="font-bold text-base mb-2 flex items-center gap-2 text-slate-900">
+            <span class="text-primary font-bold text-lg">Q.</span> Can I cancel a bid?
+          </h5>
+          <p class="text-slate-500 text-sm leading-relaxed">Bids are legally binding commitments. Cancellations are only permitted in extreme cases within 15 minutes of the bid.</p>
+        </div>
+
+        <div class="p-6 rounded-xl border border-slate-200 bg-white hover-lift">
+          <h5 class="font-bold text-base mb-2 flex items-center gap-2 text-slate-900">
+            <span class="text-primary font-bold text-lg">Q.</span> How long does shipping take?
+          </h5>
+          <p class="text-slate-500 text-sm leading-relaxed">Domestic shipping takes 3-5 business days. International shipping typically ranges from 7-14 days depending on customs.</p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══ FOOTER — purple ══ -->
+  <footer class="bg-primary text-white py-12 px-6 md:px-20 border-t border-white/10">
+    <div class="max-w-[1200px] mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+
+      <!-- Brand -->
+      <div class="flex items-center gap-3">
+        <div class="size-8 bg-white/10 rounded-lg flex items-center justify-center border border-white/20">
+          <span class="material-symbols-outlined text-white text-xl">storm</span>
+        </div>
+        <span class="font-bold tracking-widest text-lg text-white">AUCTORA</span>
+      </div>
+
+      <!-- Links -->
+      <div class="flex flex-wrap justify-center gap-6 text-sm text-white/60">
+        <!-- <a href="{% url 'privacypolicy' %}">Privacy Policy</a> -->
+        <a class="hover:text-white transition-colors" href="{% url 'privacypolicy' %}">Privacy Policy</a>
+        <!-- <a href="{% url 'termsofservice' %}">Terms of Service</a> -->
+        <a class="hover:text-white transition-colors" href="{% url 'termsofservice' %}">Terms of Service</a>
+        <!-- <a href="{% url 'Support' %}">Support</a> -->
+        <a class="hover:text-white transition-colors" href="{% url 'Support' %}">Support</a>
+        <!-- <a href="{% url 'Security' %}">Security</a> -->
+        <a class="hover:text-white transition-colors" href="{% url 'Security' %}">Security</a>
+        <!-- <a href="{% url 'Community' %}">Community</a> -->
+        <a class="hover:text-white transition-colors" href="{% url 'Community' %}">Community</a>
+        <!-- <a href="{% url 'ContactUs' %}">Contact Us</a> -->
+        <a class="hover:text-white transition-colors" href="{% url 'ContactUs' %}">Contact Us</a>
+      </div>
+
+      <!-- Social icons -->
+      <div class="flex gap-4">
+        <span class="material-symbols-outlined text-white/40 hover:text-white cursor-pointer transition-colors">language</span>
+        <span class="material-symbols-outlined text-white/40 hover:text-white cursor-pointer transition-colors">share</span>
+      </div>
+    </div>
+
+    <div class="text-center mt-8 text-white/30 text-xs">
+      © 2026 Auctora Luxury Auctions. All rights reserved.
+    </div>
+  </footer>
+
+</div>
+</body>
+<script>
+  if(localStorage.getItem('auctora_dark')==='1'){
+    document.body.classList.add('dark');
+  }
+</script>
+</html>
